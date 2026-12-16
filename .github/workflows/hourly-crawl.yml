@@ -1,0 +1,26 @@
+# Hourly trigger: Vercel Hobby allows cron only once a day, so GitHub Actions calls the protected endpoint.
+# Setup: repo secret CRON_SECRET (same value as in Vercel), repo variable APP_URL (e.g. https://my-app.vercel.app).
+name: Hourly crawl
+
+on:
+  schedule:
+    - cron: "5 * * * *" # minute 5: top-of-the-hour schedules are the most delayed on GitHub
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Start crawl run
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          status=$(curl -sS -o response.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" "${APP_URL%/}/api/cron")
+          cat response.json; echo
+          # 409 = a run is already in progress: not an error for an hourly tick.
+          [ "$status" = "202" ] || [ "$status" = "409" ]

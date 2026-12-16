@@ -7,12 +7,20 @@ Next.js 16 (App Router, `src/`), TypeScript strict, Tailwind 4, Drizzle ORM + Ne
 zod, Gemini via `@google/genai` (review summaries), vitest. Hosted on Vercel (Hobby) — hourly trigger comes from GitHub Actions, not Vercel Cron.
 
 ## Commands
+Node ≥ 22.13 (`nvm use`) — Workflow's local world needs `node:sqlite`.
 - `npm run dev` / `npm run build` / `npm run lint` / `npm run typecheck`
 - `npm test` — vitest, `tests/**/*.test.ts`; `RUN_DB_TESTS=1 npm test` also runs DB integration tests against `DATABASE_URL`
 - `npm run db:generate` → `npm run db:migrate` — Drizzle migrations in `drizzle/` (applied via `scripts/migrate.mts` over HTTP)
 - `npx tsx scripts/db-info.mts` — Postgres version, tables, extensions
 - `npx tsx scripts/fetch-game.mts <slug> [--json]` — live fetch of one game through the Metacritic client
 - `npx tsx scripts/summarize-game.mts <slug>` — live fetch + Gemini review summaries for one game
+- `npx tsx scripts/watch-run.mts [runId]` — follow a crawl run's job statuses; `scripts/db-summary.mts` — catalog stats
+- Trigger locally: `POST /api/runs` with `Authorization: Bearer $ADMIN_TOKEN` (or `/api/cron` with `$CRON_SECRET`)
+
+## Pipeline
+`/api/cron` | `/api/runs` → `triggerCrawl` (DB lock, stale-run expiry) → `src/workflows/crawl.ts` (`"use workflow"`, thin) →
+steps call plain functions in `src/lib/pipeline/crawl-steps.ts` → `processGame` (never throws; errors go to `crawl_jobs.error`).
+Keep workflow bodies free of Node APIs/IO — all logic in steps. Workflow docs: `node_modules/workflow/docs/`.
 
 ## Conventions
 - DB access via `db()` from `src/lib/db/client.ts` (neon-http: no interactive transactions — use `db().batch()`).

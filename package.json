@@ -21,6 +21,7 @@
     "next": "^16.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "workflow": "^5.12.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -37,5 +38,11 @@
     "typescript": "^5",
     "vitest": "^4.1.12"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "zod": "$zod"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
 }
