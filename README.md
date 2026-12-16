@@ -20,6 +20,6 @@ npm run dev
 | Команда | Назначение |
 |---|---|
 | `npm run dev` | dev-сервер |
-| `npm test` | юнит-тесты (vitest, на фикстурах) |
+| `npm test` | юнит-тесты (vitest, на фикстурах); `RUN_DB_TESTS=1 npm test` — плюс интеграционные с БД |
 | `npm run lint` / `npm run typecheck` | статические проверки |
 | `npm run db:generate` / `npm run db:migrate` | миграции Drizzle |

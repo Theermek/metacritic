@@ -8,10 +8,12 @@ zod, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger co
 
 ## Commands
 - `npm run dev` / `npm run build` / `npm run lint` / `npm run typecheck`
-- `npm test` — vitest, `tests/**/*.test.ts`
-- `npm run db:generate` → `npm run db:migrate` — Drizzle migrations in `drizzle/`
+- `npm test` — vitest, `tests/**/*.test.ts`; `RUN_DB_TESTS=1 npm test` also runs DB integration tests against `DATABASE_URL`
+- `npm run db:generate` → `npm run db:migrate` — Drizzle migrations in `drizzle/` (applied via `scripts/migrate.mts` over HTTP)
+- `npx tsx scripts/db-info.mts` — Postgres version, tables, extensions
 
 ## Conventions
+- DB access via `db()` from `src/lib/db/client.ts` (neon-http: no interactive transactions — use `db().batch()`).
 - Env access only via `env()` from `src/lib/env.ts` (zod-validated, lazy). New vars → also add to `.env.example`.
 - Secrets live in `.env.local` (gitignored) and Vercel env.
 - Everything external (Metacritic, YouTube, LLM output) is validated with zod and rendered as plain text — never `dangerouslySetInnerHTML`.

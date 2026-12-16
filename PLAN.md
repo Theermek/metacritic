@@ -16,7 +16,7 @@
 |---|---|
 | Язык/фреймворк | TypeScript, Next.js 16 (App Router), Tailwind 4 — UI + API routes в одном проекте |
 | Хостинг | Vercel |
-| БД | Neon Postgres, драйвер `@neondatabase/serverless`, ORM Drizzle + drizzle-kit миграции |
+| БД | Neon Postgres 18, драйвер `@neondatabase/serverless` (HTTP), ORM Drizzle; миграции генерирует drizzle-kit, применяет `scripts/migrate.mts` (HTTP-мигратор — Node 20 без WebSocket); `pg_trgm` для поиска |
 | Оркестрация | GitHub Actions cron (ежечасно, т.к. Vercel Hobby разрешает cron только раз в сутки) → `POST /api/cron` с `CRON_SECRET` → запуск durable-пайплайна через Vercel Workflow (шаги с ретраями, каждый шаг — отдельный вызов функции, нет упора в таймаут). Состояние прогона дублируется в БД для мониторинга |
 | Парсинг | `fetch` к JSON-API `backend.metacritic.com` + zod-схемы; fallback — `__NUXT_DATA__` из HTML (devalue), cheerio не нужен |
 | LLM | Anthropic Claude через `@anthropic-ai/sdk`: Haiku — резюме отзывов, Sonnet — заключение по летсплею. Structured output (tool/JSON schema) |
@@ -28,14 +28,15 @@
 | «День» | Считаем в таймзоне `APP_TZ` (по умолчанию Europe/Moscow) |
 
 ## Модель данных (Drizzle)
-- `games`: id, slug (unique), title, cover_url, developers text[], publishers text[], genres text[], description, release_date,
-  video_url, critic_summary jsonb `{summary, likes[], dislikes[], reviewsCount}`, user_summary jsonb, reviews_hash (пропуск LLM, если отзывы не изменились),
-  letsplay jsonb `{videoId, url, title, channel, views, conclusion, status}`, search_tsv (generated), first_seen_at, updated_at, last_processed_at.
-- `game_platforms`: (game_id, platform) PK, metascore, critic_reviews_count, userscore, user_reviews_count, updated_at.
+- `games`: id, slug (unique), metacritic_id, title, cover_url, developers/publishers/genres/franchises text[], description, release_date, rating,
+  video jsonb (JW Player embed/manifest), metascore/userscore (денормализованный максимум по платформам — для сортировки), critic_summary jsonb `{summary, likes[], dislikes[], reviewsCount}`, user_summary jsonb, critic_/user_reviews_hash (пропуск LLM, если отзывы не изменились),
+  letsplay jsonb `{videoId, url, title, channel, views, conclusion, status}`, search_vector (generated tsvector: title A + description B), first_seen_at, updated_at, last_processed_at.
+  Индексы: trigram по title (поиск с опечатками), GIN по search_vector и genres.
+- `game_platforms`: (game_id, platform_slug) PK, platform_name, is_lead, release_date, metascore, critic_review_count, userscore (NULL = tbd), user_review_count; CHECK на диапазоны.
 - `similar_games`: (game_id, similar_game_id) PK, score.
 - `daily_cursor`: day PK, stage (`new_releases` | `browse`), browse_page.
 - `crawl_runs`: id, trigger (`cron` | `manual`), status, day, source/page, found, processed, failed, started_at, finished_at, error.
-- `crawl_jobs`: id, run_id, slug, status (`queued|running|done|failed`), stage (`details|reviews|summaries|letsplay|similar`), error, timestamps.
+- `crawl_jobs`: id, run_id, day, slug, game_id, status (`queued|running|done|failed`), step (`details|reviews|summaries|letsplay|similar`), attempts, error, timestamps; unique (run_id, slug).
   «Обработано сегодня» = `crawl_jobs` с `status=done` за текущий `day`.
 
 ## Логика выборки 20 игр
@@ -43,7 +44,7 @@
 2. `new_releases`: кандидаты со страницы /game/ минус обработанные сегодня. Если набралось < 20 → stage=`browse`, page=1.
 3. `browse`: идём по страницам (50 игр, `offset=(page-1)*50`) начиная с `browse_page`, отбрасываем обработанные сегодня, добираем до 20; сохраняем страницу, на которой остановились (страница из 50 игр закрывается за 2–3 прогона).
    Дедуп по slug спасает от сдвига пагинации, когда в течение дня появляются новые релизы.
-4. Защита от параллельных прогонов: partial unique index «один run в статусе running» (или `pg_advisory_lock`); ручной запуск при активном прогоне → 409.
+4. Защита от параллельных прогонов: partial unique index `crawl_runs_single_running_idx` (не больше одного `running`); ручной запуск при активном прогоне → 409. Зависший прогон (упал, не закрыв статус) старше N минут помечается `failed` перед стартом нового — иначе лок вечный.
 
 ## Подводные камни и риски
 - **Антибот Metacritic/Cloudflare на IP Vercel** — главный риск. Митигируем: браузерные заголовки, лимит параллелизма (2–3), задержки, ретраи с backoff; парсер изолирован, ENV `SCRAPER_PROXY_URL` как запасной вариант. Проверяем деплоем рано (этап 6), а не в конце.
@@ -83,7 +84,8 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 ## Статус
 - [x] Этап 0 — окружение
 - [x] Этап 1 — разведка источника (docs/metacritic-api.md, фикстуры в tests/fixtures/metacritic)
-- [ ] Этап 2 — схема БД
+- [x] Этап 2 — схема БД (src/lib/db/schema.ts, миграции drizzle/, применены в Neon)
+- [ ] Этап 3 — Metacritic-клиент и мапперы
 
 **Основная часть**
 0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.

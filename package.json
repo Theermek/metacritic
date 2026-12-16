@@ -11,7 +11,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "tsx scripts/migrate.mts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
@@ -36,5 +36,6 @@
     "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^4.1.12"
-  }
+  },
+  "type": "module"
 }
