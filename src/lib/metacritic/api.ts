@@ -29,9 +29,11 @@ const SENTIMENTS: Sentiment[] = ["positive", "neutral", "negative"];
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/i;
 
+export const isValidSlug = (slug: string) => SLUG.test(slug);
+
 /** Slugs come from scraped data and are interpolated into URL paths. */
 function segment(slug: string): string {
-  if (!SLUG.test(slug)) throw new Error(`Invalid slug: ${JSON.stringify(slug)}`);
+  if (!isValidSlug(slug)) throw new Error(`Invalid slug: ${JSON.stringify(slug)}`);
   return slug;
 }
 
