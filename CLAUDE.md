@@ -1,0 +1,20 @@
+# CLAUDE.md
+
+Metacritic games aggregator (test assignment, see TASK.md). Working plan and stage status: PLAN.md — keep it updated as stages complete.
+
+## Stack
+Next.js 16 (App Router, `src/`), TypeScript strict, Tailwind 4, Drizzle ORM + Neon Postgres (`@neondatabase/serverless`),
+zod, cheerio, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger comes from GitHub Actions, not Vercel Cron.
+
+## Commands
+- `npm run dev` / `npm run build` / `npm run lint` / `npm run typecheck`
+- `npm test` — vitest, `tests/**/*.test.ts`
+- `npm run db:generate` → `npm run db:migrate` — Drizzle migrations in `drizzle/`
+
+## Conventions
+- Env access only via `env()` from `src/lib/env.ts` (zod-validated, lazy). New vars → also add to `.env.example`.
+- Secrets live in `.env.local` (gitignored) and Vercel env.
+- Everything external (Metacritic, YouTube, LLM output) is validated with zod and rendered as plain text — never `dangerouslySetInnerHTML`.
+- Tests never hit Metacritic/YouTube/Anthropic live: use fixtures in `tests/fixtures/`.
+- Scraping politely: low concurrency, retries with backoff, browser-like UA.
+- Code and comments in English; UI text and LLM summaries in Russian.

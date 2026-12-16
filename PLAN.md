@@ -1,0 +1,116 @@
+# PLAN.md — Metacritic Games Aggregator
+
+## Контекст
+Тестовое задание (TASK.md): сервис раз в час забирает с Metacritic 20 игр, которые сегодня ещё не обрабатывал
+(сначала New Releases с https://www.metacritic.com/game/, затем постранично https://www.metacritic.com/browse/game/all/all/all-time/new/),
+сохраняет/обновляет их в БД, делает LLM-резюме отзывов (критики и пользователи отдельно), подбирает похожие игры и
+показывает всё в веб-интерфейсе. Доп. 1 — разбор самого популярного летсплея с YouTube. Доп. 2 — мониторинг в реальном
+времени и кнопка ручного запуска. Сдать также всю переписку с нейросетью (raw JSONL).
+
+Окружение: Node 20.20, npm. Vercel: Hobby.
+
+Разведка: страницы Metacritic отдаются SSR (Nuxt, `window.__NUXT__` в HTML, 200 OK на curl с браузерным UA),
+ссылки на игры вида `/game/<slug>/`. Есть backend `backend.metacritic.com` (composer/finder API) — точные эндпоинты уточняем на этапе 1.
+
+## Принятые решения
+| Область | Решение |
+|---|---|
+| Язык/фреймворк | TypeScript, Next.js 16 (App Router), Tailwind 4 — UI + API routes в одном проекте |
+| Хостинг | Vercel |
+| БД | Neon Postgres, драйвер `@neondatabase/serverless`, ORM Drizzle + drizzle-kit миграции |
+| Оркестрация | GitHub Actions cron (ежечасно, т.к. Vercel Hobby разрешает cron только раз в сутки) → `POST /api/cron` с `CRON_SECRET` → запуск durable-пайплайна через Vercel Workflow (шаги с ретраями, каждый шаг — отдельный вызов функции, нет упора в таймаут). Состояние прогона дублируется в БД для мониторинга |
+| Парсинг | `fetch` + `cheerio`; приоритет — JSON (backend API или Nuxt-payload), HTML-селекторы как fallback |
+| LLM | Anthropic Claude через `@anthropic-ai/sdk`: Haiku — резюме отзывов, Sonnet — заключение по летсплею. Structured output (tool/JSON schema) |
+| YouTube | YouTube Data API v3 (поиск + статистика) + субтитры (manual/auto captions). **Без Whisper-fallback**: нет субтитров → статус `no_transcript` |
+| Похожие игры | SQL-скоринг без доп. провайдера: пересечение жанров (Jaccard) + общий разработчик + пересечение платформ + `ts_rank` по описанию. pgvector — возможное улучшение |
+| Валидация | zod для внешних данных (Metacritic, YouTube, ответы LLM) |
+| Тесты | vitest; парсеры тестируются на сохранённых HTML/JSON-фикстурах |
+| Язык резюме | Русский (настраивается ENV `SUMMARY_LANG`) |
+| «День» | Считаем в таймзоне `APP_TZ` (по умолчанию Europe/Moscow) |
+
+## Модель данных (Drizzle)
+- `games`: id, slug (unique), title, cover_url, developers text[], publishers text[], genres text[], description, release_date,
+  video_url, critic_summary jsonb `{summary, likes[], dislikes[], reviewsCount}`, user_summary jsonb, reviews_hash (пропуск LLM, если отзывы не изменились),
+  letsplay jsonb `{videoId, url, title, channel, views, conclusion, status}`, search_tsv (generated), first_seen_at, updated_at, last_processed_at.
+- `game_platforms`: (game_id, platform) PK, metascore, critic_reviews_count, userscore, user_reviews_count, updated_at.
+- `similar_games`: (game_id, similar_game_id) PK, score.
+- `daily_cursor`: day PK, stage (`new_releases` | `browse`), browse_page.
+- `crawl_runs`: id, trigger (`cron` | `manual`), status, day, source/page, found, processed, failed, started_at, finished_at, error.
+- `crawl_jobs`: id, run_id, slug, status (`queued|running|done|failed`), stage (`details|reviews|summaries|letsplay|similar`), error, timestamps.
+  «Обработано сегодня» = `crawl_jobs` с `status=done` за текущий `day`.
+
+## Логика выборки 20 игр
+1. Взять/создать `daily_cursor` на сегодня (новый день → stage=`new_releases`).
+2. `new_releases`: кандидаты со страницы /game/ минус обработанные сегодня. Если набралось < 20 → stage=`browse`, page=1.
+3. `browse`: идём по страницам начиная с `browse_page`, отбрасываем обработанные сегодня, добираем до 20; сохраняем страницу, на которой остановились.
+   Дедуп по slug спасает от сдвига пагинации, когда в течение дня появляются новые релизы.
+4. Защита от параллельных прогонов: partial unique index «один run в статусе running» (или `pg_advisory_lock`); ручной запуск при активном прогоне → 409.
+
+## Подводные камни и риски
+- **Антибот Metacritic/Cloudflare на IP Vercel** — главный риск. Митигируем: браузерные заголовки, лимит параллелизма (2–3), задержки, ретраи с backoff; парсер изолирован, ENV `SCRAPER_PROXY_URL` как запасной вариант. Проверяем деплоем рано (этап 6), а не в конце.
+- **Хрупкость вёрстки/payload**: Nuxt-payload сериализован (devalue) — предпочесть backend API; парсеры покрыть тестами на фикстурах; zod-валидация с понятными ошибками в `crawl_jobs.error`.
+- **Мультиплатформенность**: метаскор/юзерскор и отзывы — у каждой платформы свои; юзерскор может быть `tbd`; храним NULL.
+- **Vercel Cron на Hobby — только раз в сутки** (аккаунт Hobby) → ежечасный триггер через GitHub Actions `schedule` (возможна задержка запуска на несколько минут — для задачи некритично). Vercel Cron раз в сутки — как резервный триггер.
+- **Таймауты функций**: обработка 20 игр + LLM не помещается в один вызов → Workflow-шаги по одной игре.
+- **Neon**: pooled connection string, HTTP-драйвер в функциях; холодный старт после autosuspend.
+- **Стоимость LLM**: ограничение числа отзывов (напр. 30 критиков + 30 юзеров, сбалансированно по оценкам), обрезка текста, пропуск по `reviews_hash`, таймауты и ретраи на 429/529.
+- **Квота YouTube API**: search = 100 единиц из 10 000/день → ~100 поисков в сутки, а игр до 480/день. Ищем летсплей только один раз на игру (или раз в N дней), отдельная очередь с бюджетом.
+- **Субтитры YouTube с серверных IP** часто блокируются («confirm you're not a bot»). Без Whisper — честный статус `no_transcript`, пробуем следующий популярный ролик (топ-3).
+- **«Самый популярный летсплей»**: `order=viewCount` + фильтр длительности (>10 мин) и ключевых слов, иначе попадают трейлеры.
+- **Таймзона «дня»** — явно фиксируем.
+
+## Безопасность
+- Эндпоинт крона защищён `CRON_SECRET` (Bearer, как требует Vercel). Кнопка ручного запуска и админ-API — за `ADMIN_TOKEN`/Basic Auth, иначе любой посетитель сожжёт бюджет LLM; rate-limit на ручной запуск.
+- XSS: всё, что пришло с Metacritic/YouTube/LLM, рендерим только как текст (React-экранирование, без `dangerouslySetInnerHTML`); URL картинок/видео — валидация схемы `https:` и whitelist доменов в `next.config` images.
+- Prompt injection в отзывах/транскриптах: у LLM нет инструментов и доступа к данным, ответ — строго по схеме, отзывы обёрнуты как данные в промпте.
+- SQL-инъекции: только параметризованные запросы Drizzle (поиск, фильтры, сортировка через whitelist).
+- Секреты (`DATABASE_URL`, `ANTHROPIC_API_KEY`, `YOUTUBE_API_KEY`, `CRON_SECRET`, `ADMIN_TOKEN`) — только в Vercel env / `.env.local`, `.env*` в `.gitignore`, `.env.example` в репо.
+- Этичный скрейпинг: учитываем robots.txt, низкий параллелизм, кэширование; упоминание ToS в README.
+
+## Структура проекта
+```
+src/app/            — страницы: / (список), /games/[slug] (карточка), /admin (мониторинг, доп. 2)
+src/app/api/        — cron/route.ts, runs/route.ts (POST ручной запуск, GET статус), games/route.ts
+src/lib/db/         — schema.ts, client.ts, queries.ts
+src/lib/metacritic/ — client.ts (fetch+ретраи), parse-*.ts, types.ts (zod)
+src/lib/pipeline/   — selection.ts (курсор дня), workflow.ts (шаги), similar.ts
+src/lib/llm/        — summarize-reviews.ts, letsplay-conclusion.ts, prompts.ts
+src/lib/youtube/    — search.ts, transcript.ts
+tests/fixtures/     — сохранённые страницы/ответы Metacritic
+```
+
+## Этапы
+## Статус
+- [x] Этап 0 — окружение
+- [ ] Этап 1 — разведка источника
+
+**Основная часть**
+0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.
+1. Разведка источника: эндпоинты backend API vs Nuxt-payload для /game/, /browse, страницы игры, отзывов критиков/пользователей; сохранить фикстуры.
+2. Схема БД + миграции в Neon.
+3. Metacritic-клиент и парсеры (список New Releases, страница browse, детали игры по платформам, отзывы) + тесты на фикстурах.
+4. Логика выборки (курсор дня, «не обработано сегодня», переход на browse) + юнит-тесты.
+5. LLM-резюме отзывов (критики/пользователи отдельно) со structured output и `reviews_hash`.
+6. Пайплайн: Workflow (select → по игре: details → reviews → summaries → upsert → similar), запись статусов в `crawl_runs/jobs`, лок, cron-эндпоинт. **Ранний деплой на Vercel**, проверка доступности Metacritic с серверных IP.
+7. Похожие игры (SQL-скоринг, пересчёт для новых/обновлённых игр).
+8. Веб-UI: список (обложка, название, платформы, скоры), поиск по названию, фильтр по платформам, сортировка по метаскору/юзерскору, карточка игры со всеми полями, видео, резюме, похожими играми (ссылки на карточки). Состояние фильтров — в URL query.
+
+**Доп. часть 1** — YouTube: поиск летсплея → самый популярный подходящий → субтитры → заключение Claude → сохранение со ссылкой; бюджет квоты; вывод в карточке.
+
+**Доп. часть 2** — Мониторинг: страница /admin с текущим прогоном, статусами воркеров/джобов, счётчиками (найдено/обработано/ошибки), историей прогонов, логом ошибок; обновление поллингом раз в 2 с (SSE на serverless ненадёжен); кнопка «Запустить сейчас» (за admin-авторизацией).
+
+**Финал** — README (архитектура, запуск, ENV, ограничения), выгрузка переписки: JSONL из `~/.claude/projects/-Users-theermek-WebstormProjects-metacritic/` в `chat-logs/`.
+
+## Ограничения сессии
+- Работаем поэтапно, каждый этап завершается проверкой (тесты/запуск) и коммитом; к следующему этапу — после подтверждения.
+- Не долбим Metacritic в тестах — только фикстуры; живые запросы — вручную и в пайплайне.
+- Внешние действия (деплой, создание ресурсов в Neon/Vercel) — с подтверждением.
+
+## Проверка (end-to-end)
+- `npm test` — парсеры на фикстурах, логика выборки (смена дня, переход на browse, пропуск обработанных).
+- Локально: `npm run dev` + ручной вызов `POST /api/runs` → в БД 20 игр, в `crawl_jobs` статусы done; второй вызов берёт следующие 20 без повторов.
+- UI: поиск/фильтр/сортировка/переход по похожим играм — через браузер (Claude in Chrome).
+- Прод: Vercel cron срабатывает раз в час (логи Vercel), /admin показывает прогон в реальном времени.
+
+## Открытые вопросы
+- Ключи: ANTHROPIC_API_KEY, YOUTUBE_API_KEY, Neon DATABASE_URL — понадобятся к этапам 2, 5 и доп. 1.
