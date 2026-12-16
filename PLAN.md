@@ -9,8 +9,7 @@
 
 Окружение: Node 20.20, npm. Vercel: Hobby.
 
-Разведка: страницы Metacritic отдаются SSR (Nuxt, `window.__NUXT__` в HTML, 200 OK на curl с браузерным UA),
-ссылки на игры вида `/game/<slug>/`. Есть backend `backend.metacritic.com` (composer/finder API) — точные эндпоинты уточняем на этапе 1.
+Источник данных — публичный JSON-API `backend.metacritic.com`, которым пользуется сам сайт; подробности и подводные камни — [docs/metacritic-api.md](docs/metacritic-api.md).
 
 ## Принятые решения
 | Область | Решение |
@@ -19,7 +18,7 @@
 | Хостинг | Vercel |
 | БД | Neon Postgres, драйвер `@neondatabase/serverless`, ORM Drizzle + drizzle-kit миграции |
 | Оркестрация | GitHub Actions cron (ежечасно, т.к. Vercel Hobby разрешает cron только раз в сутки) → `POST /api/cron` с `CRON_SECRET` → запуск durable-пайплайна через Vercel Workflow (шаги с ретраями, каждый шаг — отдельный вызов функции, нет упора в таймаут). Состояние прогона дублируется в БД для мониторинга |
-| Парсинг | `fetch` + `cheerio`; приоритет — JSON (backend API или Nuxt-payload), HTML-селекторы как fallback |
+| Парсинг | `fetch` к JSON-API `backend.metacritic.com` + zod-схемы; fallback — `__NUXT_DATA__` из HTML (devalue), cheerio не нужен |
 | LLM | Anthropic Claude через `@anthropic-ai/sdk`: Haiku — резюме отзывов, Sonnet — заключение по летсплею. Structured output (tool/JSON schema) |
 | YouTube | YouTube Data API v3 (поиск + статистика) + субтитры (manual/auto captions). **Без Whisper-fallback**: нет субтитров → статус `no_transcript` |
 | Похожие игры | SQL-скоринг без доп. провайдера: пересечение жанров (Jaccard) + общий разработчик + пересечение платформ + `ts_rank` по описанию. pgvector — возможное улучшение |
@@ -42,13 +41,14 @@
 ## Логика выборки 20 игр
 1. Взять/создать `daily_cursor` на сегодня (новый день → stage=`new_releases`).
 2. `new_releases`: кандидаты со страницы /game/ минус обработанные сегодня. Если набралось < 20 → stage=`browse`, page=1.
-3. `browse`: идём по страницам начиная с `browse_page`, отбрасываем обработанные сегодня, добираем до 20; сохраняем страницу, на которой остановились.
+3. `browse`: идём по страницам (50 игр, `offset=(page-1)*50`) начиная с `browse_page`, отбрасываем обработанные сегодня, добираем до 20; сохраняем страницу, на которой остановились (страница из 50 игр закрывается за 2–3 прогона).
    Дедуп по slug спасает от сдвига пагинации, когда в течение дня появляются новые релизы.
 4. Защита от параллельных прогонов: partial unique index «один run в статусе running» (или `pg_advisory_lock`); ручной запуск при активном прогоне → 409.
 
 ## Подводные камни и риски
 - **Антибот Metacritic/Cloudflare на IP Vercel** — главный риск. Митигируем: браузерные заголовки, лимит параллелизма (2–3), задержки, ретраи с backoff; парсер изолирован, ENV `SCRAPER_PROXY_URL` как запасной вариант. Проверяем деплоем рано (этап 6), а не в конце.
-- **Хрупкость вёрстки/payload**: Nuxt-payload сериализован (devalue) — предпочесть backend API; парсеры покрыть тестами на фикстурах; zod-валидация с понятными ошибками в `crawl_jobs.error`.
+- **Хрупкость API**: неофициальный API может поменяться — zod-валидация с понятными ошибками в `crawl_jobs.error`, тесты на фикстурах, fallback на `__NUXT_DATA__`.
+- **Нестабильный порядок внутри одной даты релиза** и `score: 0` вместо «tbd» — см. docs/metacritic-api.md.
 - **Мультиплатформенность**: метаскор/юзерскор и отзывы — у каждой платформы свои; юзерскор может быть `tbd`; храним NULL.
 - **Vercel Cron на Hobby — только раз в сутки** (аккаунт Hobby) → ежечасный триггер через GitHub Actions `schedule` (возможна задержка запуска на несколько минут — для задачи некритично). Vercel Cron раз в сутки — как резервный триггер.
 - **Таймауты функций**: обработка 20 игр + LLM не помещается в один вызов → Workflow-шаги по одной игре.
@@ -72,7 +72,7 @@
 src/app/            — страницы: / (список), /games/[slug] (карточка), /admin (мониторинг, доп. 2)
 src/app/api/        — cron/route.ts, runs/route.ts (POST ручной запуск, GET статус), games/route.ts
 src/lib/db/         — schema.ts, client.ts, queries.ts
-src/lib/metacritic/ — client.ts (fetch+ретраи), parse-*.ts, types.ts (zod)
+src/lib/metacritic/ — client.ts (fetch+ретраи+throttle), api.ts (эндпоинты), schemas.ts (zod), mappers.ts
 src/lib/pipeline/   — selection.ts (курсор дня), workflow.ts (шаги), similar.ts
 src/lib/llm/        — summarize-reviews.ts, letsplay-conclusion.ts, prompts.ts
 src/lib/youtube/    — search.ts, transcript.ts
@@ -82,7 +82,8 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 ## Этапы
 ## Статус
 - [x] Этап 0 — окружение
-- [ ] Этап 1 — разведка источника
+- [x] Этап 1 — разведка источника (docs/metacritic-api.md, фикстуры в tests/fixtures/metacritic)
+- [ ] Этап 2 — схема БД
 
 **Основная часть**
 0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.

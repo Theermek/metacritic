@@ -1,0 +1,25 @@
+{
+ "data": {
+  "item": {
+   "id": "1400918788",
+   "max": 10,
+   "score": 7.9,
+   "reviewCount": 8,
+   "positiveCount": 6,
+   "neutralCount": 1,
+   "negativeCount": 1,
+   "sentiment": "Generally favorable",
+   "url": "/game/attack-on-titan-3/user-reviews/?platform=pc"
+  }
+ },
+ "links": {
+  "self": {
+   "href": "https://backend.metacritic.com/reviews/metacritic/user/games/attack-on-titan-3/platform/pc/stats/web"
+  }
+ },
+ "meta": {
+  "componentName": null,
+  "componentDisplayName": null,
+  "componentType": null
+ }
+}

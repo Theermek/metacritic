@@ -1,0 +1,3786 @@
+{
+ "data": {
+  "id": "b6742bac-02dd-41fc-ffe7-52b62a8ccfea",
+  "totalResults": 190474,
+  "items": [
+   {
+    "id": 1300762404,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "The Adventurer's Guild Idler",
+    "slug": "the-adventurers-guild-idler",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1282158-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1282158-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/the-adventurers-guild-idler/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 1,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 1,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Ballpoint Universe is a side-scrolling shooter / platform adventure game about a doodle named Doodle. Every bit of the game has been drawn with a ballpoint pen to build immaculate environments.\r\n\r\nClassic space shooter gameplay! Shoot and dodge through a hell-storm of enemies to obliterate the deranged doodles and the Logician scourge. Fight for the future of creativity itself! Explore doodle realms, meet intriguing, eccentric characters, get hints and items to aid your quest. Upgrades! Fully fledged 4 slot customization system; customize your ship with the gear you acquire along your journey. Equip for the needs for a certain mission; do you need a shield and sword? sword and gun? Gun and gun? Exploit the enemy fleet's weaknesses and overcome their systematic genocide of imagination!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300770273,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Smash & Stash",
+    "slug": "smash-and-stash",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1295586-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1295586-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/smash-and-stash/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Strategy"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Slam the table. Flip the caps. See what you got. A retro 90s collect-'em-all idle game where every pack is a small thrill, every dollar makes your slam hit harder, and a stranger in a long coat keeps leaving new catalogs on your desk.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300772506,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Motor Park Architect",
+    "slug": "motor-park-architect",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1299504-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1299504-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/motor-park-architect/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Arcade Racing"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Build and manage the motorsport park of your dreams. Choose from a variety of racing categories, manage your staff, and create a world-class motorsport destination hosting a wide range of competitions. Take on the fastest drivers from different championships and beat their lap records.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300774727,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Towers of Ruin",
+    "slug": "towers-of-ruin",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1304208-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1304208-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/towers-of-ruin/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Defense"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A roguelite tower defense with 36 mythic towers. Pick cards each run, evolve your towers, counter armored waves and hold out for 30 minutes until four final bosses arrive. Then draw your own maps in the built-in editor.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300770376,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "TOWAI",
+    "slug": "towai",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1295713-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1295713-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/towai/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Card Battle"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Day and night flip the rules of strength! TOWAI is a fast-paced shedding card game where you adapt to shifting states to empty your hand first. Play \"TOWAI\" cards to invert day and night, turning bad hands into winning combos! Supports solo CPU and up to 6 players online with room code sharing.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300773349,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Primal Nights",
+    "slug": "primal-nights",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": null,
+    "criticScoreSummary": {
+     "url": "/game/primal-nights/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Survival"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "You wake up to an empty facility, blood on the floor, and experimental dinosaurs on the cameras. Trapped by the mysterious Primal Fog, rescue is five nights away. Utilize your security countermeasures to fend off bloodthirsty predators and survive until help arrives.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300774862,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "What do you see, Nell?",
+    "slug": "what-do-you-see-nell",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1304417-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1304417-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/what-do-you-see-nell/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A horror survivors like drawn in charcoal and blood by a seven year old who can't wake up. Survive each page of her nightmare, fold it into an ink blot, and tell her doctor what you see. Every answer changes the rules of the next page.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300777344,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Most Games Flop",
+    "slug": "most-games-flop",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1309239-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1309239-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/most-games-flop/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Simulation"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "You’re 12. It’s 2006. You’ve got the family laptop and one dream: make a hit on Studz. Plan every month, build games, chase the algorithm and survive copycats for 20 years. Most games flop. Try anyway. Then do it again with up to 7 friends online.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300779502,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Dismal Night",
+    "slug": "dismal-night",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": null,
+    "criticScoreSummary": {
+     "url": "/game/dismal-night/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A story-driven 2D folk-horror mystery set in 1990s Poland. A man has vanished near a house in the woods that should be empty, yet someone still tends its flowers. Search for clues, keep them in your police notebook and solve puzzles to uncover old crimes and village secrets.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300783403,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Kingdom Cometh",
+    "slug": "kingdom-cometh",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1321088-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1321088-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/kingdom-cometh/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Real-Time Tactics"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "The old king is gone and twelve heroes want his crown. Raise an army, move units along roads, take farms, mines and castles, and storm the Throne Keep before your rivals do. A 40-mission campaign, online battles for up to 8 players, and bots that fight back.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300784123,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Dodge Me",
+    "slug": "dodge-me",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1322493-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1322493-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/dodge-me/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "47B wakes up inside a simulation. SENTRY, the AI running the test, has one rule: dodge. Missiles, lasers, bombs, collapsing floors: read every warning, move at the right moment, climb the tower. But why does SENTRY care so much that you succeed?",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300778181,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "100% Pet Love",
+    "slug": "100-pet-love",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1310802-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1310802-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/100-pet-love/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Puzzle"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "*100% Pet Love* is an aquarium survival action game where you must live as a pet after being captured by a mysterious creature. Swim, eat, breathe, and defeat enemies while seeking affection. Master the surprisingly deep mechanics and raise your love level to 100%!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300206582,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "MahaRaja",
+    "slug": "maharaja",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1317938-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1317938-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/maharaja/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "RPG"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300013034,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "The Mystery of Atlantis",
+    "slug": "atlantis-no-nazo",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1317943-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1317943-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/atlantis-no-nazo/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "2D Platformer"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Wynn, an adventurer, sets out on a journey to the mysterious island of Atlantis to find his missing master.\r\n\r\nOperate the main character Wynn to find his missing master and fight against Emperor Zavila. \r\n\r\nAtlantis has 100 zones where you can dodge enemies and defeat them with small bombs. Each zone has a door leading to another zone, and you can't tell which zone you're leading to until you enter. Deployment changes greatly depending on which door you enter, such as a hidden door or a warp door.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300764291,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "The First Zombie",
+    "slug": "the-first-zombie",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1285450-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1285450-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/the-first-zombie/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Real-Time Tactics"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     },
+     {
+      "id": 1500000124,
+      "name": "Nintendo Switch"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Play as humanity's very first zombie! In this unique zombie game, you don't kill the undead—you multiply them. \"Make friends\" with humans to grow your horde and transform Tokyo into a city of zombies!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300784228,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Christmas Gingerbread Cookie Shop",
+    "slug": "christmas-gingerbread-cookie-shop",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1322618-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1322618-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/christmas-gingerbread-cookie-shop/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Simulation"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Christmas is coming, and money's tight this year. Your little gingerbread shop is all you have, and your family is counting on you. Bake every cookie with love, ice them as beautifully as you can, and save every coin, so that on Christmas morning, there's a gift under the tree for everyone.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300778203,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Emerald Space Courier",
+    "slug": "emerald-space-courier",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1310832-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1310832-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/emerald-space-courier/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Start your engines and adjust the equalizer! On orders from the ruthless Emerald Corp, transport the most valuable cargo in the galaxy. Brave the chaos of drones, mercenary ships, and giant slimes under crossfire. The true hero of this story is you, Space Courier. Accept the challenge?",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300772885,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Swornhand",
+    "slug": "swornhand",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1299992-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1299992-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/swornhand/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Card Battle"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A dark fantasy tactical card game with a story campaign, deckbuilding and online duels planned for launch. Discover 480 cards, fight for control of 3×3 and 4×4 boards, and challenge another player on the same computer.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300788420,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Fourth and Dice",
+    "slug": "fourth-and-dice",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": null,
+    "criticScoreSummary": {
+     "url": "/game/fourth-and-dice/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Strategy"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Call the play with your cards, then roll for it. Draw Play 7on7 is a single-player football card-and-dice game: build a hand, win the trenches, beat the coverage and survive a six-week season against a computer coach who hides its defense until the snap.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300766864,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "GreeDrill",
+    "slug": "greedrill",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1289782-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1289782-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/greedrill/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Strategy"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "You owe the Company $2,000,000. Pay it back in ore. A push-your-luck mining roguelike: drill deeper for a bigger payout, surface before the hull cracks, outrun the Bailiff and face the five Guardians of the deep.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300785712,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "GeoLogical",
+    "slug": "geological",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": null,
+    "criticScoreSummary": {
+     "url": "/game/geological/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Tycoon"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A mining and industry management sandbox built around scientific concepts. Survey your claim and learn what lies beneath it, then extract, process and sell what you find. Keep power, water, crews and finances working together as research unlocks new methods.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300782535,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Cozy Holiday 2",
+    "slug": "cozy-holiday-2",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1319233-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1319233-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/cozy-holiday-2/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Party"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Cozy Holiday 2 is a chaotic party game for up to 10 players in a snowy town. Race cars, plow snow, deliver food, and slow rivals down with snowballs, shovels, or your bumper. Earn cash first, buy the Christmas tree, and survive the ambush before someone steals the win!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300768630,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Haul Yeah!",
+    "slug": "haul-yeah-moonjump",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-16",
+    "rating": null,
+    "rank": 1,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1292652-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1292652-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/haul-yeah-moonjump/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Vehicle Sim"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     },
+     {
+      "id": 1500000128,
+      "name": "PlayStation 5"
+     },
+     {
+      "id": 1500000129,
+      "name": "Xbox Series X"
+     },
+     {
+      "id": 1500000124,
+      "name": "Nintendo Switch"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Load it, strap it, drive it. A colourful delivery-driving sandbox for one or two players. Stack real physics cargo, tighten the straps and haul it across a mountain county in split-screen co-op or solo. Build your business with better trucks, custom parts and bigger jobs.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300715474,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Runes & Revenue",
+    "slug": "runes-and-revenue",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1191961-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1191961-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/runes-and-revenue/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300739028,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Meander",
+    "slug": "meander",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1239761-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1239761-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/meander/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Strategy"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300734932,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Chicken Must Fry",
+    "slug": "chicken-must-fry",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1231520-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1231520-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/chicken-must-fry/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Top-Down Shoot-'Em-Up"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300746899,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Dakota Keys and the Secret of the Ancients",
+    "slug": "dakota-keys-and-the-secret-of-the-ancients",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1255398-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1255398-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/dakota-keys-and-the-secret-of-the-ancients/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Point-and-Click"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A classic point-and-click adventure inspired by the golden age of 1990s adventure games. Explore ancient Egypt, solve challenging puzzles, uncover forgotten secrets, and follow Dakota Keys on a journey into one of history's greatest mysteries.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300753890,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "TCG Football Card Shop Simulator",
+    "slug": "tcg-football-card-shop-simulator",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1267791-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1267791-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/tcg-football-card-shop-simulator/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Virtual Career"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Manage your own football card shop! Open card packs to discover rare football player cards, stock your shelves with football merchandise, sell to customers, expand your store, and build the ultimate football card shop.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300756273,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Snowed In",
+    "slug": "snowed-in",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1271922-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1271922-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/snowed-in/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Sandbox"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Dig through tons of snow, survive the freezing cold, upgrade your tools, and uncover the secrets buried beneath the avalanche.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300767158,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Wish In One Hand",
+    "slug": "wish-in-one-hand",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1290201-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1290201-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/wish-in-one-hand/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Party"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Shovel [REDACTED] into a hole until you die! Use your wits, grit and supreme spirit to clean up [REDACTED] as it arrives in a strange room. [REDACTED], chunks of [REDACTED] and liquid [REDACTED] all generate STENCH. Generate too much STENCH for too long and you will be judged!!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300761037,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Undersea Post Office Sim",
+    "slug": "undersea-post-office-sim",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1279524-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1279524-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/undersea-post-office-sim/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Simulation"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Run the last post office on the seabed. Weigh every parcel, price it to the exact stamp, catch the forgeries, and pack the day's mail into a fish-shaped cargo hold that has to hang level. Four weeks. Four rent days. One desk between you and eviction.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300762390,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Bakery Simulator Online",
+    "slug": "bakery-simulator-online",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1282144-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1282144-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/bakery-simulator-online/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Simulation"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Take charge of your own bakery and serve freshly baked goods to your customers! Manage ingredients, knead dough, adjust baking times, and grow your business. Experience the art of baking with realistic production processes and detailed store management.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300712461,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Rudravati: Curse of Bhankilla",
+    "slug": "rudravati-curse-of-bhankilla",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1184942-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1184942-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/rudravati-curse-of-bhankilla/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "First-Person Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300733581,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "S-Ranker",
+    "slug": "s-ranker",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1229052-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1229052-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/s-ranker/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Roguelike"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300741312,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "SZKELETAL: Estrogen Dracul's Potato Hunger",
+    "slug": "szkeletal-estrogen-draculs-potato-hunger",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1244671-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1244671-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/szkeletal-estrogen-draculs-potato-hunger/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Roguelike"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Play as estrogen-fueled Dracul in this parodic roguelite 'yet another Vampire Survivors clone'. Fight off hordes of bums, haters, and similar ludolols, collect delicious potatoes, and upgrade your trashy arsenal. Survive this boring AI-slop, pee in the sink, and become the hobo of game scholarship!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300748319,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Act Normal",
+    "slug": "act-normal",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1258215-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1258215-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/act-normal/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Think you can hide in plain sight? In Act Normal, you aren't just playing—you’re performing. Thieves must mimic NPC behavior and grab as much loot as they can, while the Guard keeps a sharp eye out for anyone who doesn't quite fit in with the crowd.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300768118,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Deforest a Planet",
+    "slug": "deforest-a-planet",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1291616-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1291616-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/deforest-a-planet/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Real-Time Strategy"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A cosy idle game about clearing an entire planet, one tree at a time. Hire woodcutters, raise lumbermills and watch your crew spread across a tiny spinning world, until the last tree falls and a bigger planet waits.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300755572,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "I Have Bingo But Cannot Scream",
+    "slug": "i-have-bingo-but-cannot-scream",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1270631-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1270631-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/i-have-bingo-but-cannot-scream/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Survival"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "I Have Bingo But Cannot Scream is a First Person Horror Comedy about working at a bingo hall one night when the old people go ballistic! The player must try to escape before the nearly dead make them fully dead.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300759773,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Starfall Samurai",
+    "slug": "starfall-samurai",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1277710-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1277710-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/starfall-samurai/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Starfall Samurai blends slash-based action with incremental progression. Drag the mouse to aim your slash, then release as asteroids cluster together. Clear the screen in one strike, collect carrots, hone your sword techniques, and venture ever deeper into space.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300723119,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "My Type of Goblin: A Climbing ASDFenture",
+    "slug": "my-type-of-goblin-a-climbing-asdfenture",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1207129-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1207129-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/my-type-of-goblin-a-climbing-asdfenture/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Action"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300726465,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Tutsak",
+    "slug": "tutsak",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1214420-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1214420-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/tutsak/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Survival"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": null,
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300777910,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Shield Line: Riot Police Tactics",
+    "slug": "shield-line-riot-police-tactics",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": null,
+    "criticScoreSummary": {
+     "url": "/game/shield-line-riot-police-tactics/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Real-Time Tactics"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "One city, hundreds of people, a single shield line. Command the riot police: read the crowd, form your line, negotiate or intervene. Every decision shapes the next morning's headline, public trust and the mission that follows.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300782374,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Dokimon Frontier",
+    "slug": "dokimon-frontier",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1318859-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1318859-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/dokimon-frontier/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Trainer RPG"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "The first FREE Dokimon experience: A Monster-Tamer Roguelike! Collect monsters, discover rare items, and battle to your heart's content across multiple different game-modes, worlds, and biomes.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300775018,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "LiarGame : Canvas",
+    "slug": "liargame-canvas",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1304611-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1304611-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/liargame-canvas/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Party"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Spot the liar in this online drawing party game for 3–8 players! Draw clues if you know the secret word, or bluff with your drawings if you're the liar. Decide who to trust amid suspicious sketches and convincing excuses. Customize your character and enjoy hilarious mind games with friends!",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300784098,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Typoet",
+    "slug": "typoet",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1322458-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1322458-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/typoet/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Text Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Read it, then type it: a calm typing game with poems, tongue twisters, proverbs and little essays. As you type, the mist lifts from the photo behind the page and a soft pen sound follows every key. No timer. Texts in nine languages, or paste your own.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300784120,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Sort It Out Santa",
+    "slug": "sort-it-out-santa",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1322488-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1322488-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/sort-it-out-santa/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Simulation"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "The elves left Santa's workshop in chaos the night before Christmas Eve. Sort over 2,000 letters, toys, presents, cookies and parts across ten rooms and load the sleigh by morning. Every New Mess deals a fresh List. Put your own family on it, nice or naughty. Cozy, first-person, no fail state.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300784230,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "Fallen Heroes: The Last Light of a Fallen Crown",
+    "slug": "fallen-heroes-the-last-light-of-a-fallen-crown",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1322620-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1322620-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/fallen-heroes-the-last-light-of-a-fallen-crown/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "RPG"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "A hundred years after the crown fell, the Holy Order keeps the peace. A village boy who wants a quiet life, the friend he grew up with and a ranger from the Thornwood set out across a kingdom that has stopped asking questions. A turn-based pixel RPG of broken guards, lost books and a long road.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300779228,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "The House Doesn't End",
+    "slug": "the-house-doesnt-end",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": null,
+    "criticScoreSummary": {
+     "url": "/game/the-house-doesnt-end/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "First-Person Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Explore a house where familiar rooms lead to impossible places. Solve interconnected puzzles, uncover hidden clues, and find new uses for everyday objects. Doors bend space, gravity changes direction, and the way out may be somewhere you’ve already been.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300782190,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "The Sky Demon: Christmas Edition",
+    "slug": "the-sky-demon-christmas-edition",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1318544-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1318544-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/the-sky-demon-christmas-edition/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Adventure"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "Aliens have invaded and Santa needs his best fighter pilot to guide his sleigh to save Christmas. Rudolph doesn't just have the brightest nose, he's got the biggest guns too. Let's blow some aliens up...you know, for Christmas not just for fun.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   },
+   {
+    "id": 1300783236,
+    "type": "game-title",
+    "typeId": 13,
+    "title": "CARD SOULS: THE DREAMING ABYSS",
+    "slug": "card-souls-the-dreaming-abyss",
+    "premiereYear": 2026,
+    "releaseDate": "2026-12-15",
+    "rating": null,
+    "rank": 74,
+    "seoUrl": null,
+    "image": {
+     "id": null,
+     "filename": "6-1-1320546-52.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": null,
+     "imageUrl": null,
+     "width": 460,
+     "height": 215,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/6/12/6-1-1320546-52.jpg",
+     "mediaType": null,
+     "provider": null
+    },
+    "criticScoreSummary": {
+     "url": "/game/card-souls-the-dreaming-abyss/critic-reviews/",
+     "max": 100,
+     "score": null,
+     "reviewCount": 0,
+     "positiveCount": 0,
+     "neutralCount": 0,
+     "negativeCount": 0,
+     "sentiment": "tbd"
+    },
+    "genres": [
+     {
+      "id": null,
+      "name": "Card Battle"
+     }
+    ],
+    "numberOfSeasons": 0,
+    "season": null,
+    "network": null,
+    "platforms": [
+     {
+      "id": 1500000019,
+      "name": "PC"
+     }
+    ],
+    "inTheaters": false,
+    "description": "CARD SOULS: THE DREAMING ABYSS is a real-time roguelike deckbuilder set in a nightmare world that unfolds like an eerie paper theater. Read incoming attacks and turn defense into counterattacks. Unleash card combos to overwhelm the monsters and conquer your fear.",
+    "duration": 0,
+    "streamingDates": {
+     "videoClosestPastAvailableDate": null,
+     "videoClosestFutureAvailableDate": null,
+     "videoClosestPastExpiryDate": null,
+     "videoClosestFutureExpiryDate": null,
+     "videoClosestPastAvailableNetworkId": null,
+     "videoClosestFutureAvailableNetworkId": null,
+     "videoClosestPastExpiryNetworkId": null,
+     "videoClosestFutureExpiryNetworkId": null,
+     "networkStreamingDates": null
+    },
+    "userScore": {
+     "score": null
+    }
+   }
+  ],
+  "genres": null,
+  "network": null
+ },
+ "links": {
+  "self": {
+   "href": "https://backend.metacritic.com/finder/metacritic/web?sortBy=-releaseDate&productType=games&offset=50&limit=50&mcoTypeId=13",
+   "meta": {
+    "pageNum": 2,
+    "count": 50
+   }
+  },
+  "prev": {
+   "href": "https://backend.metacritic.com/finder/metacritic/web?sortBy=-releaseDate&productType=games&offset=0&limit=50&mcoTypeId=13",
+   "meta": {
+    "pageNum": 1,
+    "count": 50
+   }
+  },
+  "next": {
+   "href": "https://backend.metacritic.com/finder/metacritic/web?sortBy=-releaseDate&productType=games&offset=100&limit=50&mcoTypeId=13",
+   "meta": {
+    "pageNum": 3,
+    "count": 50
+   }
+  },
+  "first": {
+   "href": "https://backend.metacritic.com/finder/metacritic/web?sortBy=-releaseDate&productType=games&offset=0&limit=50&mcoTypeId=13",
+   "meta": {
+    "pageNum": 1,
+    "count": 50
+   }
+  },
+  "last": {
+   "href": "https://backend.metacritic.com/finder/metacritic/web?sortBy=-releaseDate&productType=games&offset=190450&limit=50&mcoTypeId=13",
+   "meta": {
+    "pageNum": 3810,
+    "count": 24
+   }
+  }
+ },
+ "meta": {
+  "componentName": null,
+  "componentDisplayName": null,
+  "componentType": null
+ }
+}

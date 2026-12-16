@@ -4,7 +4,7 @@ Metacritic games aggregator (test assignment, see TASK.md). Working plan and sta
 
 ## Stack
 Next.js 16 (App Router, `src/`), TypeScript strict, Tailwind 4, Drizzle ORM + Neon Postgres (`@neondatabase/serverless`),
-zod, cheerio, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger comes from GitHub Actions, not Vercel Cron.
+zod, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger comes from GitHub Actions, not Vercel Cron.
 
 ## Commands
 - `npm run dev` / `npm run build` / `npm run lint` / `npm run typecheck`
@@ -15,6 +15,7 @@ zod, cheerio, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly t
 - Env access only via `env()` from `src/lib/env.ts` (zod-validated, lazy). New vars → also add to `.env.example`.
 - Secrets live in `.env.local` (gitignored) and Vercel env.
 - Everything external (Metacritic, YouTube, LLM output) is validated with zod and rendered as plain text — never `dangerouslySetInnerHTML`.
+- Metacritic data comes from the backend JSON API — endpoints, field mapping and quirks in `docs/metacritic-api.md`.
 - Tests never hit Metacritic/YouTube/Anthropic live: use fixtures in `tests/fixtures/`.
 - Scraping politely: low concurrency, retries with backoff, browser-like UA.
 - Code and comments in English; UI text and LLM summaries in Russian.

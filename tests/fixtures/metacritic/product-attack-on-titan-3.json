@@ -1,0 +1,222 @@
+{
+ "data": {
+  "item": {
+   "id": 1300741499,
+   "type": "game-title",
+   "typeId": 13,
+   "title": "Attack on Titan 3",
+   "slug": "attack-on-titan-3",
+   "mustPlay": false,
+   "premiereYear": 2026,
+   "description": "Experience the story from beginning to end in the definitive culmination of the Attack on Titan game series.\r\n\r\nEngage in pulse-pounding battles against the Nine Titans - making their first appearance in the game series - and immerse yourself in brand-new story arcs. Iconic moments from previous titles have been completely reimagined to deliver a fresh experience, with the narrative carried all the way through to its dramatic climax.\r\n\r\nThe series’ signature omni-directional mobility action has evolved to the next level, offering the most exhilarating and stylish high-speed combat in the history of the Attack on Titan game series.",
+   "platform": "PlayStation 5",
+   "criticScoreSummary": {
+    "url": "/game/attack-on-titan-3/critic-reviews/",
+    "max": 100,
+    "score": 73,
+    "normalizedScore": 72.5,
+    "reviewCount": 29,
+    "positiveCount": 12,
+    "neutralCount": 17,
+    "negativeCount": 0,
+    "sentiment": "Mixed or average"
+   },
+   "releaseDate": "2026-12-10",
+   "releaseDateText": "2026-12-10",
+   "production": {
+    "companies": [
+     {
+      "id": 4000000527,
+      "typeId": 1,
+      "typeName": "Developer",
+      "name": "Omega Force",
+      "url": "/company/omega-force/"
+     },
+     {
+      "id": 4000003968,
+      "typeId": 2,
+      "typeName": "Publisher",
+      "name": "Koei Tecmo Games",
+      "url": "/company/koei-tecmo-games/"
+     }
+    ],
+    "officialSite": null,
+    "crew": []
+   },
+   "images": [
+    {
+     "id": "7-1791008267",
+     "filename": "7-1791008267.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": "mainImage",
+     "imageUrl": null,
+     "width": 616,
+     "height": 353,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/7/2/7-1791008267.jpg",
+     "mediaType": null,
+     "provider": "7"
+    },
+    {
+     "id": "7-1791008275",
+     "filename": "7-1791008275.jpg",
+     "dateCreated": {
+      "date": null,
+      "timezone": null
+     },
+     "alt": null,
+     "credits": null,
+     "path": null,
+     "cropGravity": null,
+     "crop": null,
+     "caption": null,
+     "typeName": "cardImage",
+     "imageUrl": null,
+     "width": 276,
+     "height": 418,
+     "sType": null,
+     "bucketType": "catalog",
+     "bucketPath": "/provider/7/2/7-1791008275.jpg",
+     "mediaType": null,
+     "provider": "7"
+    }
+   ],
+   "video": null,
+   "genres": [
+    {
+     "id": 2300733442,
+     "name": "Action Adventure"
+    }
+   ],
+   "rating": "M",
+   "countries": [
+    "North America",
+    "Japan",
+    "Europe",
+    "Australia"
+   ],
+   "platforms": [
+    {
+     "id": 1500000019,
+     "name": "PC",
+     "criticScoreSummary": {
+      "url": "/game/attack-on-titan-3/critic-reviews/?platform=pc",
+      "max": 100,
+      "score": 82,
+      "normalizedScore": 82.3,
+      "reviewCount": 11,
+      "positiveCount": 9,
+      "neutralCount": 1,
+      "negativeCount": 0,
+      "sentiment": "Generally favorable"
+     },
+     "relatedGameId": 1400918788,
+     "isLeadPlatform": false,
+     "releaseDate": "2026-12-10",
+     "slug": "pc"
+    },
+    {
+     "id": 1500000128,
+     "name": "PlayStation 5",
+     "criticScoreSummary": {
+      "url": "/game/attack-on-titan-3/critic-reviews/?platform=playstation-5",
+      "max": 100,
+      "score": 73,
+      "normalizedScore": 72.5,
+      "reviewCount": 29,
+      "positiveCount": 12,
+      "neutralCount": 17,
+      "negativeCount": 0,
+      "sentiment": "Mixed or average"
+     },
+     "relatedGameId": 1400918789,
+     "isLeadPlatform": true,
+     "releaseDate": "2026-12-10",
+     "slug": "playstation-5"
+    },
+    {
+     "id": 1500000129,
+     "name": "Xbox Series X",
+     "criticScoreSummary": {
+      "url": "/game/attack-on-titan-3/critic-reviews/?platform=xbox-series-x",
+      "max": 100,
+      "score": 78,
+      "normalizedScore": 77.5,
+      "reviewCount": 4,
+      "positiveCount": 3,
+      "neutralCount": 1,
+      "negativeCount": 0,
+      "sentiment": "Generally favorable"
+     },
+     "relatedGameId": 1400918790,
+     "isLeadPlatform": false,
+     "releaseDate": "2026-12-10",
+     "slug": "xbox-series-x"
+    },
+    {
+     "id": 1500000154,
+     "name": "Nintendo Switch 2",
+     "criticScoreSummary": {
+      "url": "/game/attack-on-titan-3/critic-reviews/?platform=nintendo-switch-2",
+      "max": 100,
+      "score": null,
+      "normalizedScore": null,
+      "reviewCount": 3,
+      "positiveCount": 0,
+      "neutralCount": 3,
+      "negativeCount": 0,
+      "sentiment": null
+     },
+     "relatedGameId": 1400918791,
+     "isLeadPlatform": false,
+     "releaseDate": "2026-12-10",
+     "slug": "nintendo-switch-2"
+    }
+   ],
+   "gameTaxonomy": {
+    "franchises": [
+     {
+      "id": 1100001713,
+      "name": "Attack on Titan"
+     }
+    ],
+    "family": {
+     "id": 1200733442,
+     "name": "Attack on Titan 3"
+    },
+    "title": {
+     "id": 1300741499,
+     "name": "Attack on Titan 3"
+    },
+    "game": {
+     "id": 1400918789,
+     "name": "Attack on Titan 3"
+    },
+    "platform": {
+     "id": 1500000128,
+     "name": "PlayStation 5"
+    }
+   }
+  }
+ },
+ "links": {
+  "self": {
+   "href": "https://backend.metacritic.com/games/metacritic/attack-on-titan-3/web"
+  }
+ },
+ "meta": {
+  "componentName": null,
+  "componentDisplayName": null,
+  "componentType": null
+ }
+}
