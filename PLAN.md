@@ -19,7 +19,7 @@
 | БД | Neon Postgres 18, драйвер `@neondatabase/serverless` (HTTP), ORM Drizzle; миграции генерирует drizzle-kit, применяет `scripts/migrate.mts` (HTTP-мигратор — Node 20 без WebSocket); `pg_trgm` для поиска |
 | Оркестрация | GitHub Actions cron (ежечасно, т.к. Vercel Hobby разрешает cron только раз в сутки) → `POST /api/cron` с `CRON_SECRET` → запуск durable-пайплайна через Vercel Workflow (шаги с ретраями, каждый шаг — отдельный вызов функции, нет упора в таймаут). Состояние прогона дублируется в БД для мониторинга |
 | Парсинг | `fetch` к JSON-API `backend.metacritic.com` + zod-схемы; fallback — `__NUXT_DATA__` из HTML (devalue), cheerio не нужен |
-| LLM | Anthropic Claude через `@anthropic-ai/sdk`: Haiku — резюме отзывов, Sonnet — заключение по летсплею. Structured output (tool/JSON schema) |
+| LLM | Google Gemini через `@google/genai` (решение пользователя вместо Claude): `gemini-3.5-flash-lite` — резюме отзывов, `gemini-3.8-flash` — заключение по летсплею (модели через ENV). JSON-ответ по zod-схеме (`responseJsonSchema`), ретраи SDK на 408/429/5xx |
 | YouTube | YouTube Data API v3 (поиск + статистика) + субтитры (manual/auto captions). **Без Whisper-fallback**: нет субтитров → статус `no_transcript` |
 | Похожие игры | SQL-скоринг без доп. провайдера: пересечение жанров (Jaccard) + общий разработчик + пересечение платформ + `ts_rank` по описанию. pgvector — возможное улучшение |
 | Валидация | zod для внешних данных (Metacritic, YouTube, ответы LLM) |
@@ -56,7 +56,9 @@
 - **Vercel Cron на Hobby — только раз в сутки** (аккаунт Hobby) → ежечасный триггер через GitHub Actions `schedule` (возможна задержка запуска на несколько минут — для задачи некритично). Vercel Cron раз в сутки — как резервный триггер.
 - **Таймауты функций**: обработка 20 игр + LLM не помещается в один вызов → Workflow-шаги по одной игре.
 - **Neon**: pooled connection string, HTTP-драйвер в функциях; холодный старт после autosuspend.
-- **Стоимость LLM**: ограничение числа отзывов (напр. 30 критиков + 30 юзеров, сбалансированно по оценкам), обрезка текста, пропуск по `reviews_hash`, таймауты и ретраи на 429/529.
+- **Стоимость LLM**: ≤ 40 отзывов и ≤ 12k символов на резюме (сбалансированно по тональности), обрезка длинных отзывов, пропуск по хешу набора отзывов, LLM не вызывается при отсутствии отзывов; таймаут 60 с.
+- **Язык ответа**: модель сползает в язык отзывов (английский) — требование языка в system и в конце prompt + проверка доли кириллицы и один ретрай.
+- **Модели Gemini быстро устаревают** (`gemini-2.5-flash` уже недоступна новым ключам) — имена только в ENV.
 - **Квота YouTube API**: search = 100 единиц из 10 000/день → ~100 поисков в сутки, а игр до 480/день. Ищем летсплей только один раз на игру (или раз в N дней), отдельная очередь с бюджетом.
 - **Субтитры YouTube с серверных IP** часто блокируются («confirm you're not a bot»). Без Whisper — честный статус `no_transcript`, пробуем следующий популярный ролик (топ-3).
 - **«Самый популярный летсплей»**: `order=viewCount` + фильтр длительности (>10 мин) и ключевых слов, иначе попадают трейлеры.
@@ -67,7 +69,7 @@
 - XSS: всё, что пришло с Metacritic/YouTube/LLM, рендерим только как текст (React-экранирование, без `dangerouslySetInnerHTML`); URL картинок/видео — валидация схемы `https:` и whitelist доменов в `next.config` images.
 - Prompt injection в отзывах/транскриптах: у LLM нет инструментов и доступа к данным, ответ — строго по схеме, отзывы обёрнуты как данные в промпте.
 - SQL-инъекции: только параметризованные запросы Drizzle (поиск, фильтры, сортировка через whitelist).
-- Секреты (`DATABASE_URL`, `ANTHROPIC_API_KEY`, `YOUTUBE_API_KEY`, `CRON_SECRET`, `ADMIN_TOKEN`) — только в Vercel env / `.env.local`, `.env*` в `.gitignore`, `.env.example` в репо.
+- Секреты (`DATABASE_URL`, `GEMINI_API_KEY`, `YOUTUBE_API_KEY`, `CRON_SECRET`, `ADMIN_TOKEN`) — только в Vercel env / `.env.local`, `.env*` в `.gitignore`, `.env.example` в репо.
 - Этичный скрейпинг: учитываем robots.txt, низкий параллелизм, кэширование; упоминание ToS в README.
 
 ## Структура проекта
@@ -89,7 +91,8 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 - [x] Этап 2 — схема БД (src/lib/db/schema.ts, миграции drizzle/, применены в Neon)
 - [x] Этап 3 — Metacritic-клиент (троттлинг, ретраи), zod-схемы, мапперы, `fetchGame` с балансом отзывов по тональности; тесты на фикстурах
 - [x] Этап 4 — логика выборки (`src/lib/pipeline/selection.ts` — чистая функция, `selection-store.ts` — курсор и «обработано сегодня» в БД)
-- [ ] Этап 5 — LLM-резюме отзывов
+- [x] Этап 5 — LLM-резюме отзывов (`src/lib/llm/`: сбалансированная выборка по тональности, бюджет 40 отзывов / 12k символов, хеш набора, защита от prompt injection, проверка языка ответа с одним ретраем)
+- [ ] Этап 6 — пайплайн, cron, деплой
 
 **Основная часть**
 0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.
@@ -120,4 +123,4 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 - Прод: Vercel cron срабатывает раз в час (логи Vercel), /admin показывает прогон в реальном времени.
 
 ## Открытые вопросы
-- Ключи: ANTHROPIC_API_KEY, YOUTUBE_API_KEY, Neon DATABASE_URL — понадобятся к этапам 2, 5 и доп. 1.
+- YOUTUBE_API_KEY — понадобится к доп. 1.

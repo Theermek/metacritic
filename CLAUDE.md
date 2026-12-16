@@ -4,7 +4,7 @@ Metacritic games aggregator (test assignment, see TASK.md). Working plan and sta
 
 ## Stack
 Next.js 16 (App Router, `src/`), TypeScript strict, Tailwind 4, Drizzle ORM + Neon Postgres (`@neondatabase/serverless`),
-zod, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger comes from GitHub Actions, not Vercel Cron.
+zod, Gemini via `@google/genai` (review summaries), vitest. Hosted on Vercel (Hobby) — hourly trigger comes from GitHub Actions, not Vercel Cron.
 
 ## Commands
 - `npm run dev` / `npm run build` / `npm run lint` / `npm run typecheck`
@@ -12,6 +12,7 @@ zod, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger co
 - `npm run db:generate` → `npm run db:migrate` — Drizzle migrations in `drizzle/` (applied via `scripts/migrate.mts` over HTTP)
 - `npx tsx scripts/db-info.mts` — Postgres version, tables, extensions
 - `npx tsx scripts/fetch-game.mts <slug> [--json]` — live fetch of one game through the Metacritic client
+- `npx tsx scripts/summarize-game.mts <slug>` — live fetch + Gemini review summaries for one game
 
 ## Conventions
 - DB access via `db()` from `src/lib/db/client.ts` (neon-http: no interactive transactions — use `db().batch()`).
@@ -21,4 +22,5 @@ zod, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger co
 - Metacritic data comes from the backend JSON API — endpoints, field mapping and quirks in `docs/metacritic-api.md`.
 - Tests never hit Metacritic/YouTube/Anthropic live: use fixtures in `tests/fixtures/`.
 - Scraping politely: low concurrency, retries with backoff, browser-like UA.
+- LLM calls go through the `JsonLlm` interface (`src/lib/llm/gemini.ts`); tests use a fake. Model names only via env.
 - Code and comments in English; UI text and LLM summaries in Russian.

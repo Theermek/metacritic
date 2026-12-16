@@ -7,7 +7,7 @@ const optionalString = z
 
 const envSchema = z.object({
   DATABASE_URL: z.url(),
-  ANTHROPIC_API_KEY: optionalString,
+  GEMINI_API_KEY: optionalString,
   YOUTUBE_API_KEY: optionalString,
   CRON_SECRET: z.string().min(16),
   ADMIN_TOKEN: z.string().min(16),
@@ -16,8 +16,8 @@ const envSchema = z.object({
   GAMES_PER_RUN: z.coerce.number().int().positive().default(20),
   SCRAPER_CONCURRENCY: z.coerce.number().int().min(1).max(5).default(2),
   SCRAPER_PROXY_URL: optionalString,
-  LLM_MODEL_SUMMARY: z.string().default("claude-haiku-5-5"),
-  LLM_MODEL_CONCLUSION: z.string().default("claude-sonnet-5-5"),
+  LLM_MODEL_SUMMARY: z.string().default("gemini-3.5-flash-lite"),
+  LLM_MODEL_CONCLUSION: z.string().default("gemini-3.8-flash"),
 });
 
 export type Env = z.infer<typeof envSchema>;

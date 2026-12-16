@@ -12,7 +12,8 @@ describe("parseEnv", () => {
     const env = parseEnv(base);
     expect(env.APP_TZ).toBe("Europe/Moscow");
     expect(env.GAMES_PER_RUN).toBe(20);
-    expect(env.ANTHROPIC_API_KEY).toBeUndefined();
+    expect(env.GEMINI_API_KEY).toBeUndefined();
+    expect(env.LLM_MODEL_SUMMARY).toBe("gemini-3.5-flash-lite");
   });
 
   it("treats empty strings as unset", () => {
