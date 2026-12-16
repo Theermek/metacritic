@@ -11,6 +11,7 @@ zod, `@anthropic-ai/sdk`, vitest. Hosted on Vercel (Hobby) — hourly trigger co
 - `npm test` — vitest, `tests/**/*.test.ts`; `RUN_DB_TESTS=1 npm test` also runs DB integration tests against `DATABASE_URL`
 - `npm run db:generate` → `npm run db:migrate` — Drizzle migrations in `drizzle/` (applied via `scripts/migrate.mts` over HTTP)
 - `npx tsx scripts/db-info.mts` — Postgres version, tables, extensions
+- `npx tsx scripts/fetch-game.mts <slug> [--json]` — live fetch of one game through the Metacritic client
 
 ## Conventions
 - DB access via `db()` from `src/lib/db/client.ts` (neon-http: no interactive transactions — use `db().batch()`).

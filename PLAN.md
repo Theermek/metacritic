@@ -29,7 +29,7 @@
 
 ## Модель данных (Drizzle)
 - `games`: id, slug (unique), metacritic_id, title, cover_url, developers/publishers/genres/franchises text[], description, release_date, rating,
-  video jsonb (JW Player embed/manifest), metascore/userscore (денормализованный максимум по платформам — для сортировки), critic_summary jsonb `{summary, likes[], dislikes[], reviewsCount}`, user_summary jsonb, critic_/user_reviews_hash (пропуск LLM, если отзывы не изменились),
+  video jsonb (JW Player embed/manifest), metascore/userscore (заголовочные значения как на сайте: lead-платформа, иначе максимум — для сортировки), critic_summary jsonb `{summary, likes[], dislikes[], reviewsCount}`, user_summary jsonb, critic_/user_reviews_hash (пропуск LLM, если отзывы не изменились),
   letsplay jsonb `{videoId, url, title, channel, views, conclusion, status}`, search_vector (generated tsvector: title A + description B), first_seen_at, updated_at, last_processed_at.
   Индексы: trigram по title (поиск с опечатками), GIN по search_vector и genres.
 - `game_platforms`: (game_id, platform_slug) PK, platform_name, is_lead, release_date, metascore, critic_review_count, userscore (NULL = tbd), user_review_count; CHECK на диапазоны.
@@ -85,7 +85,8 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 - [x] Этап 0 — окружение
 - [x] Этап 1 — разведка источника (docs/metacritic-api.md, фикстуры в tests/fixtures/metacritic)
 - [x] Этап 2 — схема БД (src/lib/db/schema.ts, миграции drizzle/, применены в Neon)
-- [ ] Этап 3 — Metacritic-клиент и мапперы
+- [x] Этап 3 — Metacritic-клиент (троттлинг, ретраи), zod-схемы, мапперы, `fetchGame` с балансом отзывов по тональности; тесты на фикстурах
+- [ ] Этап 4 — логика выборки
 
 **Основная часть**
 0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.

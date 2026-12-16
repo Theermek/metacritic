@@ -219,5 +219,6 @@ export const crawlJobs = pgTable(
 export type Game = typeof games.$inferSelect;
 export type NewGame = typeof games.$inferInsert;
 export type GamePlatform = typeof gamePlatforms.$inferSelect;
+export type NewGamePlatform = typeof gamePlatforms.$inferInsert;
 export type CrawlRun = typeof crawlRuns.$inferSelect;
 export type CrawlJob = typeof crawlJobs.$inferSelect;
