@@ -14,12 +14,13 @@ Node ≥ 22.13 (`nvm use`) — Workflow's local world needs `node:sqlite`.
 - `npx tsx scripts/db-info.mts` — Postgres version, tables, extensions
 - `npx tsx scripts/fetch-game.mts <slug> [--json]` — live fetch of one game through the Metacritic client
 - `npx tsx scripts/summarize-game.mts <slug>` — live fetch + Gemini review summaries for one game
+- `npx tsx scripts/refresh-similar.mts` — backfill embeddings + recompute similar games (after tuning weights)
 - `npx tsx scripts/watch-run.mts [runId]` — follow a crawl run's job statuses; `scripts/db-summary.mts` — catalog stats
 - Trigger locally: `POST /api/runs` with `Authorization: Bearer $ADMIN_TOKEN` (or `/api/cron` with `$CRON_SECRET`)
 
 ## Pipeline
 `/api/cron` | `/api/runs` → `triggerCrawl` (DB lock, stale-run expiry) → `src/workflows/crawl.ts` (`"use workflow"`, thin) →
-steps call plain functions in `src/lib/pipeline/crawl-steps.ts` → `processGame` (never throws; errors go to `crawl_jobs.error`).
+steps call plain functions in `src/lib/pipeline/crawl-steps.ts` → `processGame` (never throws; errors go to `crawl_jobs.error`) → `refreshSimilar` for the run's games + neighbours.
 Keep workflow bodies free of Node APIs/IO — all logic in steps. Workflow docs: `node_modules/workflow/docs/`.
 
 ## Conventions

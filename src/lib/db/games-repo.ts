@@ -3,18 +3,21 @@ import type { GameRecord, PlatformRecord } from "@/lib/metacritic/mappers";
 import type { Db } from "./client";
 import { gamePlatforms, games, type ReviewSummary } from "./schema";
 
-export type StoredSummaries = {
+export type StoredGame = {
   id: number;
+  embeddingHash: string | null;
   criticReviewsHash: string | null;
   userReviewsHash: string | null;
   criticSummary: ReviewSummary | null;
   userSummary: ReviewSummary | null;
 };
 
-export async function findSummaries(db: Db, slug: string): Promise<StoredSummaries | null> {
+/** What processing needs to decide whether summaries / the embedding can be reused. */
+export async function findStoredGame(db: Db, slug: string): Promise<StoredGame | null> {
   const [row] = await db
     .select({
       id: games.id,
+      embeddingHash: games.embeddingHash,
       criticReviewsHash: games.criticReviewsHash,
       userReviewsHash: games.userReviewsHash,
       criticSummary: games.criticSummary,
@@ -79,4 +82,8 @@ export async function saveGame(
       }),
   ]);
   return id;
+}
+
+export async function saveEmbedding(db: Db, gameId: number, embedding: number[], hash: string): Promise<void> {
+  await db.update(games).set({ embedding, embeddingHash: hash }).where(eq(games.id, gameId));
 }

@@ -21,7 +21,7 @@
 | Парсинг | `fetch` к JSON-API `backend.metacritic.com` + zod-схемы; fallback — `__NUXT_DATA__` из HTML (devalue), cheerio не нужен |
 | LLM | Google Gemini через `@google/genai` (решение пользователя вместо Claude): `gemini-3.5-flash-lite` — резюме отзывов, `gemini-3.8-flash` — заключение по летсплею (модели через ENV). JSON-ответ по zod-схеме (`responseJsonSchema`), ретраи SDK на 408/429/5xx |
 | YouTube | YouTube Data API v3 (поиск + статистика) + субтитры (manual/auto captions). **Без Whisper-fallback**: нет субтитров → статус `no_transcript` |
-| Похожие игры | SQL-скоринг без доп. провайдера: пересечение жанров (Jaccard) + общий разработчик + пересечение платформ + `ts_rank` по описанию. pgvector — возможное улучшение |
+| Похожие игры | Гибрид в SQL: эмбеддинг описания (`gemini-embedding-2`, 768, pgvector HNSW; косинус растянут из ~0.55–0.8 в 0..1) 0.45 + жанры (Jaccard) 0.25 + франшиза 0.15 + разработчик 0.10 + платформы 0.05; без эмбеддинга — пересечение лексем описания. Порог 0.2, топ-6, хранится в `similar_games`, пересчёт после каждого прогона для обработанных игр и их соседей |
 | Валидация | zod для внешних данных (Metacritic, YouTube, ответы LLM) |
 | Тесты | vitest; парсеры тестируются на сохранённых HTML/JSON-фикстурах |
 | Язык резюме | Русский (настраивается ENV `SUMMARY_LANG`) |
@@ -34,6 +34,7 @@
   Индексы: trigram по title (поиск с опечатками), GIN по search_vector и genres.
 - `game_platforms`: (game_id, platform_slug) PK, platform_name, is_lead, release_date, metascore, critic_review_count, userscore (NULL = tbd), user_review_count; CHECK на диапазоны.
 - `similar_games`: (game_id, similar_game_id) PK, score.
+- `games.embedding` vector(768) + `embedding_hash` (переэмбеддинг только при смене описания/модели).
 - `daily_cursor`: day PK, stage (`new_releases` | `browse`), browse_page.
 - `crawl_runs`: id, trigger (`cron` | `manual`), status, day, source/page, found, processed, failed, started_at, finished_at, error.
 - `crawl_jobs`: id, run_id, day, slug, game_id, status (`queued|running|done|failed`), step (`details|reviews|summaries|letsplay|similar`), attempts, error, timestamps; unique (run_id, slug).
@@ -60,6 +61,7 @@
 - **Neon**: pooled connection string, HTTP-драйвер в функциях; холодный старт после autosuspend.
 - **Стоимость LLM**: ≤ 40 отзывов и ≤ 12k символов на резюме (сбалансированно по тональности), обрезка длинных отзывов, пропуск по хешу набора отзывов, LLM не вызывается при отсутствии отзывов; таймаут 60 с.
 - **Язык ответа**: модель сползает в язык отзывов (английский) — требование языка в system и в конце prompt + проверка доли кириллицы и один ретрай.
+- **Похожие игры: жанры Metacritic слишком общие** (у большинства один жанр вида «Action Adventure») — чистый SQL-скоринг давал «Attack on Titan ≈ игра про белок» и 18/59 игр без похожих; эмбеддинги описаний решили (56/59). Заголовок «Genres: …» в тексте эмбеддинга только сжимал косинусы — эмбеддим одно описание. `gemini-embedding-2` склеивает parts одного Content в один вектор — по Content на текст.
 - **Модели Gemini быстро устаревают** (`gemini-2.5-flash` уже недоступна новым ключам) — имена только в ENV.
 - **Квота YouTube API**: search = 100 единиц из 10 000/день → ~100 поисков в сутки, а игр до 480/день. Ищем летсплей только один раз на игру (или раз в N дней), отдельная очередь с бюджетом.
 - **Субтитры YouTube с серверных IP** часто блокируются («confirm you're not a bot»). Без Whisper — честный статус `no_transcript`, пробуем следующий популярный ролик (топ-3).
@@ -97,7 +99,8 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 - [x] Этап 6 (локально) — пайплайн на Vercel Workflow, статусы в БД, лок + истечение зависших прогонов, `/api/cron`, `/api/runs`, GitHub Actions; e2e-прогон 2×20 игр
 - [x] Этап 6 (деплой) — https://metacritic-nu.vercel.app (fra1, рядом с Neon eu-central-1); Cloudflare пропускает запросы с Vercel (прогон 20 игр — без 403)
 - [ ] Этап 6 (GitHub Actions) — репозиторий + секрет CRON_SECRET и переменная APP_URL
-- [ ] Этап 7 — похожие игры
+- [x] Этап 7 — похожие игры (`src/lib/pipeline/similar.ts`; бэкфилл `scripts/refresh-similar.mts`): 56/59 игр получили похожие
+- [ ] Этап 8 — веб-UI
 
 **Основная часть**
 0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.

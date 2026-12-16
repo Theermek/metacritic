@@ -1,5 +1,5 @@
 // Plain functions behind the workflow steps: testable without the Workflow runtime.
-import { eq } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { crawlJobs } from "@/lib/db/schema";
 import { env } from "@/lib/env";
 import { fetchBrowsePage, fetchNewReleases } from "@/lib/metacritic/api";
@@ -8,6 +8,7 @@ import { processGame, type ProcessResult } from "./process-game";
 import { closeRun, createJobs, getRun, updateRun } from "./run-store";
 import { selectGames } from "./selection";
 import { loadCursor, processedSlugs, saveCursor } from "./selection-store";
+import { refreshSimilar } from "./similar";
 
 export type JobRef = { id: number; slug: string };
 
@@ -45,6 +46,19 @@ export async function selectForRun(runId: number): Promise<JobRef[]> {
 
 export async function processJob(job: JobRef): Promise<ProcessResult> {
   return processGame(pipelineDeps(), job);
+}
+
+/** Similar games for everything this run saved (failed summaries still save the game) plus their neighbours. */
+export async function refreshSimilarForRun(runId: number) {
+  const { db } = pipelineDeps();
+  const rows = await db
+    .select({ gameId: crawlJobs.gameId })
+    .from(crawlJobs)
+    .where(and(eq(crawlJobs.runId, runId), isNotNull(crawlJobs.gameId)));
+  return refreshSimilar(
+    db,
+    rows.map((r) => r.gameId!),
+  );
 }
 
 export async function finishRun(runId: number) {

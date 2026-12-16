@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",
+    // DB integration tests share global state (the single-running-run lock) — run files one by one.
+    fileParallelism: process.env.RUN_DB_TESTS !== "1",
   },
 });

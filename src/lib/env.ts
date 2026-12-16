@@ -18,6 +18,7 @@ const envSchema = z.object({
   SCRAPER_PROXY_URL: optionalString,
   LLM_MODEL_SUMMARY: z.string().default("gemini-3.5-flash-lite"),
   LLM_MODEL_CONCLUSION: z.string().default("gemini-3.8-flash"),
+  LLM_MODEL_EMBEDDING: z.string().default("gemini-embedding-2"),
 });
 
 export type Env = z.infer<typeof envSchema>;

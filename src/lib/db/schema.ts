@@ -17,7 +17,10 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  vector,
 } from "drizzle-orm/pg-core";
+
+export const EMBEDDING_DIMENSIONS = 768;
 
 const tsvector = customType<{ data: string }>({ dataType: () => "tsvector" });
 
@@ -87,6 +90,10 @@ export const games = pgTable(
     criticReviewsHash: text("critic_reviews_hash"),
     userReviewsHash: text("user_reviews_hash"),
     letsplay: jsonb("letsplay").$type<LetsPlay>(),
+    /** Gemini embedding of the description — the main signal for similar games. */
+    embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }),
+    /** Hash of the embedded text + model; unchanged → no re-embedding. */
+    embeddingHash: text("embedding_hash"),
     searchVector: tsvector("search_vector").generatedAlwaysAs(
       (): SQL =>
         sql`setweight(to_tsvector('english', coalesce(title, '')), 'A') || setweight(to_tsvector('english', coalesce(description, '')), 'B')`,
@@ -99,6 +106,7 @@ export const games = pgTable(
     index("games_title_trgm_idx").using("gin", sql`${t.title} gin_trgm_ops`),
     index("games_search_vector_idx").using("gin", t.searchVector),
     index("games_genres_idx").using("gin", t.genres),
+    index("games_embedding_idx").using("hnsw", t.embedding.op("vector_cosine_ops")),
     index("games_metascore_idx").on(t.metascore),
     index("games_userscore_idx").on(t.userscore),
     index("games_release_date_idx").on(t.releaseDate),

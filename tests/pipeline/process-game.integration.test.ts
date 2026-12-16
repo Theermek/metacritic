@@ -39,6 +39,20 @@ function llm({ fail = false } = {}) {
   return { llm: fake, calls: () => calls };
 }
 
+function embedder() {
+  let calls = 0;
+  return {
+    embedder: {
+      model: "fake-embed",
+      async embed() {
+        calls++;
+        return Array.from({ length: 768 }, (_, i) => (i === 0 ? 1 : 0));
+      },
+    },
+    calls: () => calls,
+  };
+}
+
 describe.skipIf(!enabled)("processGame", async () => {
   const { db } = await import("@/lib/db/client");
   const { crawlJobs, crawlRuns, gamePlatforms, games } = await import("@/lib/db/schema");
@@ -58,16 +72,26 @@ describe.skipIf(!enabled)("processGame", async () => {
 
   it("saves the game, platforms and both summaries", async () => {
     const model = llm();
+    const vectors = embedder();
     const job = await newJob();
-    const result = await processGame({ db: db(), client: metacritic(), llm: model.llm, lang: "ru" }, job);
+    const result = await processGame(
+      { db: db(), client: metacritic(), llm: model.llm, embedder: vectors.embedder, lang: "ru" },
+      job,
+    );
 
-    expect(result).toMatchObject({ status: "done", summaries: { critic: "generated", user: "generated" } });
+    expect(result).toMatchObject({
+      status: "done",
+      summaries: { critic: "generated", user: "generated" },
+      embedding: "generated",
+    });
+    expect(vectors.calls()).toBe(1);
     expect(model.calls()).toBe(2);
 
     const [game] = await db().select().from(games).where(eq(games.slug, slug));
     expect(game).toMatchObject({ title: "Attack on Titan 3", developers: ["Omega Force"], metascore: 73 });
     expect(game.criticSummary).toMatchObject({ status: "ok", likes: ["Боевка"] });
     expect(game.criticReviewsHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(game.embedding).toHaveLength(768);
     expect(await db().select().from(gamePlatforms).where(eq(gamePlatforms.gameId, game.id))).toHaveLength(4);
 
     const [row] = await db().select().from(crawlJobs).where(eq(crawlJobs.id, job.id));
@@ -76,6 +100,7 @@ describe.skipIf(!enabled)("processGame", async () => {
 
   it("reuses summaries when the reviews did not change and drops vanished platforms", async () => {
     const model = llm();
+    const vectors = embedder();
     const onePlatform = [
       {
         id: 1500000019,
@@ -85,10 +110,15 @@ describe.skipIf(!enabled)("processGame", async () => {
         criticScoreSummary: { score: 82, reviewCount: 11, positiveCount: 9, neutralCount: 1, negativeCount: 0 },
       },
     ];
-    const result = await processGame({ db: db(), client: metacritic(onePlatform), llm: model.llm, lang: "ru" }, await newJob());
+    const result = await processGame(
+      { db: db(), client: metacritic(onePlatform), llm: model.llm, embedder: vectors.embedder, lang: "ru" },
+      await newJob(),
+    );
 
     expect(result.summaries).toEqual({ critic: "reused", user: "reused" });
+    expect(result.embedding).toBe("reused");
     expect(model.calls()).toBe(0);
+    expect(vectors.calls()).toBe(0);
     const platforms = await db().select().from(gamePlatforms).where(eq(gamePlatforms.gameId, result.gameId!));
     expect(platforms.map((p) => p.platformSlug)).toEqual(["pc"]);
   });
@@ -96,7 +126,10 @@ describe.skipIf(!enabled)("processGame", async () => {
   it("keeps fresh game data but fails the job when summarizing fails", async () => {
     await db().update(games).set({ criticReviewsHash: "stale", title: "Old title" }).where(eq(games.slug, slug));
     const job = await newJob();
-    const result = await processGame({ db: db(), client: metacritic(), llm: llm({ fail: true }).llm, lang: "ru" }, job);
+    const result = await processGame(
+      { db: db(), client: metacritic(), llm: llm({ fail: true }).llm, embedder: null, lang: "ru" },
+      job,
+    );
 
     expect(result).toMatchObject({ status: "failed", summaries: { critic: "failed", user: "reused" } });
     const [game] = await db().select().from(games).where(eq(games.slug, slug));

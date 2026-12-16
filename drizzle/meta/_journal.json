@@ -15,6 +15,27 @@
       "when": 1797424718581,
       "tag": "0001_init",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797428576402,
+      "tag": "0002_similarity_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797428710960,
+      "tag": "0003_pgvector",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797428711335,
+      "tag": "0004_game_embeddings",
+      "breakpoints": true
     }
   ]
 }

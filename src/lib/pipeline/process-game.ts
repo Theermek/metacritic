@@ -1,6 +1,7 @@
 import type { Db } from "@/lib/db/client";
-import { findSummaries, saveGame, type StoredSummaries, type SummaryUpdate } from "@/lib/db/games-repo";
+import { findStoredGame, saveEmbedding, saveGame, type StoredGame, type SummaryUpdate } from "@/lib/db/games-repo";
 import type { ReviewSummary } from "@/lib/db/schema";
+import { embeddingHash, embeddingText, type Embedder } from "@/lib/llm/embeddings";
 import type { JsonLlm } from "@/lib/llm/gemini";
 import { hashReviews, summarizeReviews } from "@/lib/llm/review-summary";
 import { fetchGame } from "@/lib/metacritic/api";
@@ -13,6 +14,8 @@ export type ProcessDeps = {
   client: MetacriticClient;
   /** null → summaries are skipped (no API key); stored ones stay untouched. */
   llm: JsonLlm | null;
+  /** null → no embedding; similar games fall back to description word overlap. */
+  embedder: Embedder | null;
   lang: string;
   now?: () => Date;
 };
@@ -24,8 +27,28 @@ export type ProcessResult = {
   status: "done" | "failed";
   gameId?: number;
   summaries?: { critic: SummaryOutcome; user: SummaryOutcome };
+  embedding?: SummaryOutcome;
   error?: string;
 };
+
+/** Embeds the description when it (or the model) changed. Failures are non-fatal: similarity has a fallback. */
+async function refreshEmbedding(
+  deps: ProcessDeps,
+  gameId: number,
+  game: { title: string; description?: string | null },
+  stored: StoredGame | null,
+): Promise<SummaryOutcome> {
+  if (!deps.embedder) return "skipped";
+  const text = embeddingText(game);
+  const hash = embeddingHash(text, deps.embedder.model);
+  if (stored?.embeddingHash === hash) return "reused";
+  try {
+    await saveEmbedding(deps.db, gameId, await deps.embedder.embed(text), hash);
+    return "generated";
+  } catch {
+    return "failed";
+  }
+}
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error)).slice(0, 1000);
 
@@ -34,7 +57,7 @@ async function summary(
   kind: Review["kind"],
   gameTitle: string,
   reviews: Review[],
-  stored: StoredSummaries | null,
+  stored: StoredGame | null,
 ): Promise<{ outcome: SummaryOutcome; update?: SummaryUpdate; error?: string }> {
   const hash = hashReviews(reviews);
   const [storedHash, storedSummary]: [string | null, ReviewSummary | null] =
@@ -74,7 +97,7 @@ export async function processGame(deps: ProcessDeps, job: { id: number; slug: st
 
     step = "summaries";
     await updateJob(db, job.id, { step });
-    const stored = await findSummaries(db, job.slug);
+    const stored = await findStoredGame(db, job.slug);
     const [critic, user] = await Promise.all([
       summary(deps, "critic", details.game.title, details.criticReviews, stored),
       summary(deps, "user", details.game.title, details.userReviews, stored),
@@ -86,6 +109,8 @@ export async function processGame(deps: ProcessDeps, job: { id: number; slug: st
       processedAt: now(),
     });
 
+    const embedding = await refreshEmbedding(deps, gameId, details.game, stored);
+
     const errors = [critic.error, user.error].filter(Boolean).join("; ");
     const status = errors ? "failed" : "done";
     await updateJob(db, job.id, { status, gameId, error: errors || null, finishedAt: now() });
@@ -94,6 +119,7 @@ export async function processGame(deps: ProcessDeps, job: { id: number; slug: st
       status,
       gameId,
       summaries: { critic: critic.outcome, user: user.outcome },
+      embedding,
       ...(errors && { error: errors }),
     };
   } catch (error) {
