@@ -102,6 +102,8 @@ tests/fixtures/     — сохранённые страницы/ответы Met
 - [ ] Этап 6 (GitHub Actions) — репозиторий + секрет CRON_SECRET и переменная APP_URL
 - [x] Этап 7 — похожие игры (`src/lib/pipeline/similar.ts`; бэкфилл `scripts/refresh-similar.mts`): 56/59 игр получили похожие
 - [x] Этап 8 — веб-UI: Server Components, фильтры в URL (`?q=&platform=&sort=&page=`, zod-валидация с фолбэком на дефолты), GET-форма работает без JS; поиск — ILIKE по названию (trgm) или слово из описания (tsvector), релевантность через `similarity`; при фильтре по платформе сортировка по её оценкам; карточка — платформы, описание, трейлер (превью-ссылка на JW Player, без iframe), сводки критиков/игроков, похожие игры
+- [x] Доп. 2 — мониторинг `/admin`: снимок из `GET /api/admin/status` (текущий прогон и его задачи, этап прогона, счётчики, ошибки за сутки, история), поллинг 2 с во время прогона / 10 с в простое, пауза в скрытой вкладке; кнопка «Запустить сейчас» — Server Action за сессией администратора (вход по ADMIN_TOKEN → httpOnly-cookie `<exp>.<HMAC>`, 12 ч, SameSite=Strict, path=/admin; токен в браузере не хранится). Сам мониторинг открыт на чтение
+- [ ] Доп. 1 — летсплей с YouTube
 
 **Основная часть**
 0. Окружение: `git init`, Next.js + TS + ESLint, Drizzle, vitest, `.env.example`, CLAUDE.md, PLAN.md (этот файл), подключение Neon, `vercel link`.

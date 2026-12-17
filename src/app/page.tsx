@@ -16,9 +16,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
       <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight">
-          <Link href="/">Metacritic Games</Link>
-        </h1>
+        <div className="flex items-baseline justify-between gap-4">
+          <h1 className="text-3xl font-bold tracking-tight">
+            <Link href="/">Metacritic Games</Link>
+          </h1>
+          <Link href="/admin" className="text-sm text-zinc-500 hover:underline">
+            Мониторинг
+          </Link>
+        </div>
         <p className="text-sm text-zinc-500">
           Новинки с Metacritic, обновляются каждый час: оценки по платформам и AI-сводки отзывов критиков и игроков.
         </p>

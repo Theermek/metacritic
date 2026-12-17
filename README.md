@@ -21,7 +21,8 @@ npm run dev
 
 ## Как это работает
 - Раз в час GitHub Actions (`.github/workflows/hourly-crawl.yml`) вызывает `POST /api/cron` с `Authorization: Bearer $CRON_SECRET`; Vercel Cron раз в сутки — резервный триггер (Hobby).
-- `POST /api/runs` с `Authorization: Bearer $ADMIN_TOKEN` — ручной запуск; `GET /api/runs` — последние прогоны.
+- `/admin` — мониторинг в реальном времени (текущий прогон, статусы игр, ошибки, история) и кнопка «Запустить сейчас» после входа по `ADMIN_TOKEN`.
+- `POST /api/runs` с `Authorization: Bearer $ADMIN_TOKEN` — ручной запуск через API; `GET /api/runs` — последние прогоны; `GET /api/admin/status` — снимок для мониторинга.
 - Прогон — Vercel Workflow: выбор 20 игр → по шагу на игру (Metacritic API → резюме Gemini → Postgres) → итоговый статус.
 - Одновременно идёт не больше одного прогона (уникальный индекс в БД); зависший прогон снимается через 45 минут.
 
