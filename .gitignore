@@ -46,3 +46,6 @@ next-env.d.ts
 
 TASK.md
 /.swc
+
+# Chat transcripts: exported locally (scripts/export-chat.mts), delivered separately
+/chat-logs/

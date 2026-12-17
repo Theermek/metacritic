@@ -10,7 +10,7 @@
 
 - **Прод:** https://metacritic-nu.vercel.app · мониторинг: https://metacritic-nu.vercel.app/admin
 - **Задание:** [TASK.md](TASK.md) · **план, решения и подводные камни:** [PLAN.md](PLAN.md)
-- **Переписка с нейросетью (raw JSONL):** [`chat-logs/`](chat-logs/)
+- **Переписка с нейросетью (raw JSONL)** передаётся отдельным файлом. Выгрузка — `npx tsx scripts/export-chat.mts` в `chat-logs/`, эта папка в `.gitignore`.
 
 ## Что сделано
 
@@ -154,7 +154,7 @@ npm run dev                  # http://localhost:3000, мониторинг — /
 | `npx tsx scripts/letsplay-game.mts <slug> [--force]` | живой поиск летсплея и заключение (100 единиц квоты) |
 | `npx tsx scripts/refresh-similar.mts` | эмбеддинги и пересчёт похожих для всего каталога |
 | `npx tsx scripts/watch-run.mts [runId]` / `scripts/db-summary.mts` | статус прогона / статистика каталога |
-| `npx tsx scripts/export-chat.mts` | выгрузка переписки в `chat-logs/` с проверкой на секреты |
+| `npx tsx scripts/export-chat.mts` | выгрузка переписки в `chat-logs/` (не коммитится) с проверкой на секреты |
 
 ## Ограничения и известные особенности
 - **Субтитры YouTube с серверных IP не отдаются.** На проде все заключения пока написаны по видео (`flash-lite`). Субтитры срабатывают в основном локально.
