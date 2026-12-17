@@ -10,8 +10,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    // Only Metacritic's CDN; scraped URLs are additionally validated before storing.
-    remotePatterns: [{ protocol: "https", hostname: "www.metacritic.com", pathname: "/a/img/**" }],
+    // Only known CDNs; scraped URLs are additionally validated before storing.
+    remotePatterns: [
+      { protocol: "https", hostname: "www.metacritic.com", pathname: "/a/img/**" },
+      // Trailer thumbnails (Metacritic videos are hosted on JW Player).
+      { protocol: "https", hostname: "assets-jpcust.jwpsrv.com", pathname: "/thumbnails/**" },
+    ],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
