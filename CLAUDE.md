@@ -14,13 +14,14 @@ Node ≥ 22.13 (`nvm use`) — Workflow's local world needs `node:sqlite`.
 - `npx tsx scripts/db-info.mts` — Postgres version, tables, extensions
 - `npx tsx scripts/fetch-game.mts <slug> [--json]` — live fetch of one game through the Metacritic client
 - `npx tsx scripts/summarize-game.mts <slug>` — live fetch + Gemini review summaries for one game
+- `npx tsx scripts/letsplay-game.mts <slug> [--force]` — live YouTube search + let's play conclusion for one game (100 quota units)
 - `npx tsx scripts/refresh-similar.mts` — backfill embeddings + recompute similar games (after tuning weights)
 - `npx tsx scripts/watch-run.mts [runId]` — follow a crawl run's job statuses; `scripts/db-summary.mts` — catalog stats
 - Trigger locally: `POST /api/runs` with `Authorization: Bearer $ADMIN_TOKEN` (or `/api/cron` with `$CRON_SECRET`)
 
 ## Pipeline
 `/api/cron` | `/api/runs` → `triggerCrawl` (DB lock, stale-run expiry) → `src/workflows/crawl.ts` (`"use workflow"`, thin) →
-steps call plain functions in `src/lib/pipeline/crawl-steps.ts` → `processGame` (never throws; errors go to `crawl_jobs.error`) → `refreshSimilar` for the run's games + neighbours.
+steps call plain functions in `src/lib/pipeline/crawl-steps.ts` → `processGame` (never throws; errors go to `crawl_jobs.error`) → per game `processLetsPlayJob` (YouTube → captions or Gemini on the video URL) → `refreshSimilar` for the run's games + neighbours.
 Keep workflow bodies free of Node APIs/IO — all logic in steps. Workflow docs: `node_modules/workflow/docs/`.
 
 ## Conventions
@@ -29,7 +30,7 @@ Keep workflow bodies free of Node APIs/IO — all logic in steps. Workflow docs:
 - Secrets live in `.env.local` (gitignored) and Vercel env.
 - Everything external (Metacritic, YouTube, LLM output) is validated with zod and rendered as plain text — never `dangerouslySetInnerHTML`.
 - Metacritic data comes from the backend JSON API — endpoints, field mapping and quirks in `docs/metacritic-api.md`.
-- Tests never hit Metacritic/YouTube/Anthropic live: use fixtures in `tests/fixtures/`.
+- Tests never hit Metacritic/YouTube/Gemini live: use fixtures in `tests/fixtures/`.
 - Scraping politely: low concurrency, retries with backoff, browser-like UA.
 - LLM calls go through the `JsonLlm` interface (`src/lib/llm/gemini.ts`); tests use a fake. Model names only via env.
 - Code and comments in English; UI text and LLM summaries in Russian.

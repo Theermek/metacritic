@@ -1,0 +1,14 @@
+{
+  "kind": "youtube#searchListResponse",
+  "regionCode": "DE",
+  "pageInfo": { "totalResults": 1000000, "resultsPerPage": 50 },
+  "items": [
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAA1" } },
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAA2" } },
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAA3" } },
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAA4" } },
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAA5" } },
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#channel", "channelId": "UCxxxxxxxxxxxxxxxxxxxxxx" } },
+    { "kind": "youtube#searchResult", "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAA1" } }
+  ]
+}

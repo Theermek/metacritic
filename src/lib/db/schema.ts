@@ -51,13 +51,18 @@ export type GameVideo = {
 };
 
 export type LetsPlay = {
+  /** ok — conclusion written; not_found — no suitable video; no_transcript — neither captions nor video analysis worked. */
   status: "ok" | "not_found" | "no_transcript" | "error";
   videoId: string | null;
   url: string | null;
   title: string | null;
   channel: string | null;
   views: number | null;
+  durationSeconds?: number | null;
+  /** What the conclusion is based on: the video's captions, or Gemini watching the video itself. */
+  source?: "captions" | "video" | null;
   conclusion: string | null;
+  model?: string | null;
   checkedAt: string;
   error?: string;
 };

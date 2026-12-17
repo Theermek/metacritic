@@ -1,11 +1,12 @@
 // Plain functions behind the workflow steps: testable without the Workflow runtime.
 import { and, eq, isNotNull } from "drizzle-orm";
-import { crawlJobs } from "@/lib/db/schema";
+import { crawlJobs, games } from "@/lib/db/schema";
 import { env } from "@/lib/env";
 import { fetchBrowsePage, fetchNewReleases } from "@/lib/metacritic/api";
-import { pipelineDeps } from "./deps";
+import { letsPlayDeps, pipelineDeps } from "./deps";
+import { refreshLetsPlay, type LetsPlayOutcome } from "./letsplay";
 import { processGame, type ProcessResult } from "./process-game";
-import { closeRun, createJobs, getRun, updateRun } from "./run-store";
+import { closeRun, createJobs, getRun, updateJob, updateRun } from "./run-store";
 import { selectGames } from "./selection";
 import { loadCursor, processedSlugs, saveCursor } from "./selection-store";
 import { refreshSimilar } from "./similar";
@@ -46,6 +47,29 @@ export async function selectForRun(runId: number): Promise<JobRef[]> {
 
 export async function processJob(job: JobRef): Promise<ProcessResult> {
   return processGame(pipelineDeps(), job);
+}
+
+/**
+ * Let's play for a processed game — a separate step because Gemini watching a video takes minutes.
+ * The job shows step "letsplay" meanwhile; its final status (done/failed) is the game's, not the video's.
+ */
+export async function processLetsPlayJob(
+  job: JobRef & { gameId: number; status: ProcessResult["status"] },
+): Promise<LetsPlayOutcome | "disabled"> {
+  const deps = letsPlayDeps();
+  if (!deps) return "disabled";
+  const [game] = await deps.db
+    .select({ id: games.id, title: games.title, letsplay: games.letsplay })
+    .from(games)
+    .where(eq(games.id, job.gameId));
+  if (!game) return "not_found";
+
+  await updateJob(deps.db, job.id, { step: "letsplay", status: "running" });
+  try {
+    return await refreshLetsPlay(deps, game);
+  } finally {
+    await updateJob(deps.db, job.id, { status: job.status, finishedAt: new Date() });
+  }
 }
 
 /** Similar games for everything this run saved (failed summaries still save the game) plus their neighbours. */

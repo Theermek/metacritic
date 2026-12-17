@@ -19,6 +19,10 @@ const envSchema = z.object({
   LLM_MODEL_SUMMARY: z.string().default("gemini-3.5-flash-lite"),
   LLM_MODEL_CONCLUSION: z.string().default("gemini-3.8-flash"),
   LLM_MODEL_EMBEDDING: z.string().default("gemini-embedding-2"),
+  /** search.list costs 100 of the 10 000 daily units; leaves headroom for videos.list and manual checks. */
+  YOUTUBE_DAILY_SEARCHES: z.coerce.number().int().min(0).max(95).default(80),
+  /** How much of a let's play Gemini watches when there are no captions (tokens and latency grow linearly). */
+  LETSPLAY_VIDEO_MINUTES: z.coerce.number().int().min(1).max(45).default(10),
 });
 
 export type Env = z.infer<typeof envSchema>;

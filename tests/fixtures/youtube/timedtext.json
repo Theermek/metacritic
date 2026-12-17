@@ -1,0 +1,10 @@
+{
+  "wireMagic": "pb3",
+  "events": [
+    { "tStartMs": 0, "dDurationMs": 4000, "segs": [{ "utf8": "hey everyone welcome back" }] },
+    { "tStartMs": 4000, "dDurationMs": 1000, "segs": [{ "utf8": "\n" }] },
+    { "tStartMs": 5000, "dDurationMs": 3000, "segs": [{ "utf8": "the ODM gear " }, { "utf8": "feels amazing" }] },
+    { "tStartMs": 30000, "dDurationMs": 2000 },
+    { "tStartMs": 65000, "dDurationMs": 3000, "segs": [{ "utf8": "but the loading times are rough" }] }
+  ]
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Cover } from "@/components/Cover";
+import { LetsPlayBlock } from "@/components/LetsPlayBlock";
 import { ScoreBadge } from "@/components/ScoreBadge";
 import { SummaryBlock } from "@/components/SummaryBlock";
 import { getGameBySlug, getSimilarGames, type GameCard } from "@/lib/db/catalog-repo";
@@ -216,6 +217,8 @@ export default async function GamePage({ params }: Props) {
           <SummaryBlock title="Игроки" summary={game.userSummary} />
         </div>
       </section>
+
+      <LetsPlayBlock letsplay={game.letsplay} />
 
       <Similar gameId={game.id} />
     </main>

@@ -1,0 +1,14 @@
+{
+  "playabilityStatus": { "status": "OK", "playableInEmbed": true },
+  "captions": {
+    "playerCaptionsTracklistRenderer": {
+      "captionTracks": [
+        { "baseUrl": "https://www.youtube.com/api/timedtext?v=AAAAAAAAAA4&lang=en&kind=asr", "languageCode": "en", "kind": "asr", "name": { "runs": [{ "text": "English (auto-generated)" }] } },
+        { "baseUrl": "https://www.youtube.com/api/timedtext?v=AAAAAAAAAA4&lang=en", "languageCode": "en", "name": { "runs": [{ "text": "English" }] } },
+        { "baseUrl": "https://www.youtube.com/api/timedtext?v=AAAAAAAAAA4&lang=de&kind=asr", "languageCode": "de-DE", "kind": "asr" },
+        { "baseUrl": "https://evil.example/api/timedtext?v=AAAAAAAAAA4&lang=ru", "languageCode": "ru" }
+      ]
+    }
+  },
+  "videoDetails": { "videoId": "AAAAAAAAAA4", "title": "Attack on Titan 3 Let's Play Part 1" }
+}
