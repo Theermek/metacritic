@@ -1,41 +1,166 @@
 # Metacritic Games Aggregator
 
-Сервис раз в час забирает с Metacritic 20 новых игр, сохраняет их в Postgres, делает AI-резюме (Gemini) отзывов
-критиков и пользователей, подбирает похожие игры и показывает всё в веб-интерфейсе.
+Сервис раз в час берёт с Metacritic 20 игр, которые сегодня ещё не обрабатывались. Для каждой он:
+- сохраняет данные в Postgres;
+- пишет AI-сводки отзывов критиков и игроков (Gemini);
+- подбирает похожие игры из своего каталога;
+- находит самый популярный летсплей на YouTube и пишет по нему заключение.
 
-Задание — [TASK.md](TASK.md), план и статус работ — [PLAN.md](PLAN.md).
+Всё это видно в веб-интерфейсе, там же есть мониторинг прогонов в реальном времени.
 
-Прод: https://metacritic-nu.vercel.app
+- **Прод:** https://metacritic-nu.vercel.app · мониторинг: https://metacritic-nu.vercel.app/admin
+- **Задание:** [TASK.md](TASK.md) · **план, решения и подводные камни:** [PLAN.md](PLAN.md)
+- **Переписка с нейросетью (raw JSONL):** [`chat-logs/`](chat-logs/)
+
+## Что сделано
+
+| Требование | Где |
+|---|---|
+| Ежечасно 20 игр, не обработанных сегодня: сначала New Releases, затем постранично «See all»; новый день — с начала | `src/lib/pipeline/selection.ts`, курсор дня в `daily_cursor` |
+| Название, обложка, платформы с Metascore и Userscore, разработчик, описание, видео | `src/lib/metacritic/`, таблицы `games` и `game_platforms` |
+| Отдельные сводки отзывов критиков и игроков (что нравится и что нет), обновляются при следующих прогонах | `src/lib/llm/review-summary.ts` |
+| Список игр, карточка, фильтр по платформам, поиск по названию, сортировка по оценкам | `src/app/page.tsx`, `src/app/games/[slug]/page.tsx` |
+| Похожие игры из своей базы со ссылками на их карточки | `src/lib/pipeline/similar.ts` |
+| **Доп. 1:** самый популярный летсплей на YouTube → текст → заключение со ссылкой | `src/lib/youtube/`, `src/lib/pipeline/letsplay.ts` |
+| **Доп. 2:** мониторинг в реальном времени и кнопка принудительного запуска | `src/app/admin/`, `src/components/admin/` |
 
 ## Стек
-Next.js 16 · TypeScript · Drizzle ORM · Neon Postgres · Google Gemini · Vercel · GitHub Actions (ежечасный триггер)
+- Next.js 16 (App Router), TypeScript strict, Tailwind 4.
+- Neon Postgres: Drizzle ORM, `pg_trgm`, `pgvector`.
+- Vercel Workflow — durable-прогоны.
+- Google Gemini: сводки, заключения, эмбеддинги.
+- YouTube Data API v3.
+- zod, vitest.
+- Хостинг Vercel (Hobby), ежечасный триггер — GitHub Actions.
+
+## Архитектура
+
+```
+GitHub Actions (каждый час, :05) ─┐
+Vercel Cron (резерв, раз в сутки) ─┼─► POST /api/cron  (Bearer CRON_SECRET)
+Кнопка на /admin (сессия админа) ──┘        │
+                                            ▼
+                        triggerCrawl: снять зависшие прогоны → взять лок (уникальный индекс
+                        «один running») → start(crawlWorkflow)
+                                            │
+          ┌───────────────── Vercel Workflow (каждый шаг — отдельный вызов функции) ─────────────┐
+          │ select:   курсор дня → New Releases → страницы browse → 20 новых slug → crawl_jobs  │
+          │ по 2 игры параллельно:                                                              │
+          │   game:     Metacritic API (продукт, оценки, отзывы) → сводки Gemini → эмбеддинг → БД │
+          │   letsplay: YouTube поиск → субтитры | Gemini смотрит видео → заключение → БД        │
+          │ similar:  пересчёт похожих для игр прогона и их соседей                              │
+          │ finish:   итоговый статус succeeded / partial / failed                               │
+          └─────────────────────────────────────────────────────────────────────────────────────┘
+                                            │
+                        Postgres (Neon) ◄── Server Components (каталог, карточка)
+                                        ◄── GET /api/admin/status ◄── /admin (поллинг 2 с)
+```
+
+Ключевые решения (подробности и причины — в [PLAN.md](PLAN.md)):
+
+- **Источник данных — JSON API Metacritic (`backend.metacritic.com`), а не вёрстка.** Эндпоинты и особенности описаны в [docs/metacritic-api.md](docs/metacritic-api.md). Запросы идут вежливо: не больше 2 одновременно, интервал от 500 мс, ретраи с backoff и браузерный User-Agent. Cloudflare пропускает запросы с IP Vercel.
+- **Одна игра — один шаг workflow.** Отдельный шаг не упирается в таймаут функции, а падение одной игры не валит прогон: ошибка записывается в `crawl_jobs.error`, и игра повторяется в следующем прогоне (не больше 2 неудач за день).
+- **Сводки отзывов.** Отзывы выбираются сбалансированно по тональности: до 40 штук и до 12 тыс. символов. Набор отзывов хешируется, и если отзывы не изменились, LLM не вызывается.
+  - Отзывы передаются модели как данные, с инструкцией игнорировать команды внутри них.
+  - Язык ответа проверяется; при ошибке делается один повтор.
+- **Похожие игры — гибридная оценка в SQL.** Компоненты и веса:
+
+  | Компонент | Вес |
+  |---|---|
+  | Эмбеддинг описания (`gemini-embedding-2`, pgvector HNSW) | 0.45 |
+  | Жанры | 0.25 |
+  | Франшиза | 0.15 |
+  | Разработчик | 0.10 |
+  | Платформы | 0.05 |
+
+  Без эмбеддинга сравниваются слова описания. Хранится топ-6 похожих игр с порогом 0.2.
+- **Летсплей.** Поиск через YouTube Data API (public data, по ключу): самые просматриваемые ролики по запросу, затем строгий фильтр:
+  - название игры и номер части;
+  - признаки летсплея (let's play, walkthrough, «прохождение» и т. п.);
+  - длина от 10 минут;
+  - без трейлеров и пометки «no commentary».
+
+  Текст берётся так:
+  1. Субтитры трёх лучших роликов. Data API отдаёт их только владельцу видео, поэтому используется плеер-эндпоинт Android-клиента.
+  2. Если субтитров нет, Gemini смотрит первые 10 минут ролика по ссылке. Видео скачивает Google, сервис медиа не загружает.
+
+  Модель дополнительно проверяет, что видео действительно про эту игру. Квота — не больше 80 поисков за скользящие сутки. Перепроверка: найденный летсплей — через 30 дней, «не найден» — через 7.
+- **UI — Server Components, состояние фильтров в URL** (`?q=&platform=&sort=&page=`). Параметры валидируются zod, некорректные значения заменяются значениями по умолчанию.
+  - Форма поиска работает и без JavaScript.
+  - Поиск: подстрока в названии (trigram) или слово из описания (tsvector).
+  - При фильтре по платформе сортировка идёт по оценкам этой платформы.
+- **Мониторинг открыт на чтение, запуск прогона — только администратору.**
+  - Вход по `ADMIN_TOKEN` выдаёт httpOnly-cookie `<срок>.<HMAC>` на 12 часов (SameSite=Strict); сам токен в браузере не хранится.
+  - Запуск — Server Action, Next проверяет Origin.
+
+## Безопасность
+- Секреты хранятся только в `.env.local` (в `.gitignore`) и в Vercel env (sensitive). Доступ к переменным окружения — только через zod-схему `src/lib/env.ts`.
+- `/api/cron` и `POST /api/runs` закрыты Bearer-токенами; сравнение токенов — в постоянное время.
+- Повторный запуск прогона, пока идёт текущий, невозможен: это гарантирует уникальный индекс в БД, ответ — 409.
+- Всё внешнее (Metacritic, YouTube, ответы LLM) валидируется zod и выводится только как текст, без `dangerouslySetInnerHTML`.
+  - Картинки грузятся только с разрешённых CDN (`next.config.ts`).
+  - Ссылки на YouTube собираются из проверенного id видео.
+- SQL параметризован (Drizzle `sql`), сортировка выбирается из whitelist.
+- Скрипт `scripts/export-chat.mts` перед выгрузкой переписки проверяет логи на точные значения секретов из `.env.local`.
 
 ## Локальный запуск
 ```bash
-nvm use            # Node >= 22.13
+nvm use                      # Node >= 22.13 (локальному Workflow нужен node:sqlite)
 npm install
-cp .env.example .env.local   # заполнить DATABASE_URL, CRON_SECRET, ADMIN_TOKEN, GEMINI_API_KEY
+cp .env.example .env.local   # заполнить значения, см. таблицу ниже
 npm run db:migrate
-npm run dev
+npm run dev                  # http://localhost:3000, мониторинг — /admin
 ```
+Ручной запуск через API: `curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" http://localhost:3000/api/runs`.
 
-## Как это работает
-- Раз в час GitHub Actions (`.github/workflows/hourly-crawl.yml`) вызывает `POST /api/cron` с `Authorization: Bearer $CRON_SECRET`; Vercel Cron раз в сутки — резервный триггер (Hobby).
-- `/admin` — мониторинг в реальном времени (текущий прогон, статусы игр, ошибки, история) и кнопка «Запустить сейчас» после входа по `ADMIN_TOKEN`.
-- `POST /api/runs` с `Authorization: Bearer $ADMIN_TOKEN` — ручной запуск через API; `GET /api/runs` — последние прогоны; `GET /api/admin/status` — снимок для мониторинга.
-- Прогон — Vercel Workflow: выбор 20 игр → по шагу на игру (Metacritic API → резюме Gemini → Postgres) → итоговый статус.
-- Для каждой игры отдельным шагом ищется самый популярный летсплей на YouTube (Data API). Заключение пишется по субтитрам, а если их не дают — Gemini смотрит первые минуты ролика по ссылке. Квота YouTube ограничена `YOUTUBE_DAILY_SEARCHES` поисками в сутки, результат перепроверяется раз в 7–30 дней.
-- Одновременно идёт не больше одного прогона (уникальный индекс в БД); зависший прогон снимается через 45 минут.
+## Переменные окружения
+
+| Переменная | Назначение | По умолчанию |
+|---|---|---|
+| `DATABASE_URL` | Neon Postgres, pooled connection string | — |
+| `CRON_SECRET` | Bearer-токен для `/api/cron` (≥ 16 символов) | — |
+| `ADMIN_TOKEN` | вход на `/admin` и `POST /api/runs` (≥ 16 символов) | — |
+| `GEMINI_API_KEY` | сводки, эмбеддинги, заключения; без ключа игры сохраняются без AI | — |
+| `YOUTUBE_API_KEY` | YouTube Data API v3 (public data); без ключа шаг летсплея пропускается | — |
+| `APP_TZ` | таймзона «дня» для выборки | `Europe/Moscow` |
+| `SUMMARY_LANG` | язык сводок и заключений | `ru` |
+| `GAMES_PER_RUN` / `SCRAPER_CONCURRENCY` | игр за прогон / параллельность | `20` / `2` |
+| `LLM_MODEL_SUMMARY` | сводки отзывов, первая модель для видео | `gemini-3.5-flash-lite` |
+| `LLM_MODEL_CONCLUSION` | заключение по субтитрам, вторая модель для видео | `gemini-3.8-flash` |
+| `LLM_MODEL_EMBEDDING` | эмбеддинги описаний | `gemini-embedding-2` |
+| `YOUTUBE_DAILY_SEARCHES` | поисков YouTube за сутки (по 100 единиц квоты) | `80` |
+| `LETSPLAY_VIDEO_MINUTES` | сколько минут видео смотрит Gemini без субтитров | `10` |
 
 ## Деплой
-1. Переменные окружения из `.env.example` → Vercel (Production).
-2. В Vercel включено «Enable access to System Environment Variables» (нужно Workflow).
-3. GitHub: секрет `CRON_SECRET`, переменная `APP_URL` (Settings → Secrets and variables → Actions).
+1. Переменные из таблицы → Vercel (Production), секреты — как sensitive.
+2. В Vercel включено «Enable access to System Environment Variables» (нужно Workflow). Регион функций — `fra1`, рядом с Neon `eu-central-1` (`vercel.json`).
+3. `npm run db:migrate` для базы прода.
+4. GitHub → Settings → Secrets and variables → Actions:
+   - **repository** secret `CRON_SECRET`;
+   - **repository** variable `APP_URL`.
+
+   Именно на уровне репозитория, не в Environment: workflow без `environment:` значения из Environment не видит.
 
 ## Скрипты
 | Команда | Назначение |
 |---|---|
-| `npm run dev` | dev-сервер |
-| `npm test` | юнит-тесты (vitest, на фикстурах); `RUN_DB_TESTS=1 npm test` — плюс интеграционные с БД |
+| `npm run dev` / `npm run build` | dev-сервер / сборка |
+| `npm test` | юнит-тесты (vitest, только фикстуры и фейки, без живых запросов) |
+| `RUN_DB_TESTS=1 npm test` | плюс интеграционные тесты с БД (тестовые строки с уникальными префиксами удаляются) |
 | `npm run lint` / `npm run typecheck` | статические проверки |
-| `npm run db:generate` / `npm run db:migrate` | миграции Drizzle |
+| `npm run db:generate` / `npm run db:migrate` | миграции Drizzle (`drizzle/`) |
+| `npx tsx scripts/fetch-game.mts <slug>` | живой запрос одной игры с Metacritic |
+| `npx tsx scripts/summarize-game.mts <slug>` | живые сводки Gemini для одной игры |
+| `npx tsx scripts/letsplay-game.mts <slug> [--force]` | живой поиск летсплея и заключение (100 единиц квоты) |
+| `npx tsx scripts/refresh-similar.mts` | эмбеддинги и пересчёт похожих для всего каталога |
+| `npx tsx scripts/watch-run.mts [runId]` / `scripts/db-summary.mts` | статус прогона / статистика каталога |
+| `npx tsx scripts/export-chat.mts` | выгрузка переписки в `chat-logs/` с проверкой на секреты |
+
+## Ограничения и известные особенности
+- **Субтитры YouTube с серверных IP не отдаются.** На проде все заключения пока написаны по видео (`flash-lite`). Субтитры срабатывают в основном локально.
+- **У свежих игр летсплеев мало.** Поиск по просмотрам поднимает ролики о прошлых частях серии, а фильтр их отбрасывает. В первом прогоне с летсплеями заключение получили 6 игр из 21, у остальных «не найден»; повторная проверка — через 7 дней.
+- **Заключение по ролику без комментариев** описывает скорее геймплей, чем мнение автора.
+- **Задержка Gemini на видео нестабильна.** У основной модели она колеблется от минуты до 504 Deadline, поэтому для видео первой идёт быстрая модель, на каждую попытку — 110 с.
+- **Vercel Hobby разрешает cron только раз в сутки**, поэтому ежечасный запуск идёт из GitHub Actions. По расписанию GitHub он может опаздывать на минуты.
+- **Неизвестная игра (`/games/<slug>`)** показывает страницу «не найдена» с `noindex`, но со статусом HTTP 200: страница стримится из-за `loading.tsx`.
+- **Данные Metacritic берутся из публичного backend API без официального соглашения.** Нагрузка минимальная, но формат может измениться: ответы валидируются zod, и ошибки видны в мониторинге.

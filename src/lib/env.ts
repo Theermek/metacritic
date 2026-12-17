@@ -15,7 +15,6 @@ const envSchema = z.object({
   SUMMARY_LANG: z.string().default("ru"),
   GAMES_PER_RUN: z.coerce.number().int().positive().default(20),
   SCRAPER_CONCURRENCY: z.coerce.number().int().min(1).max(5).default(2),
-  SCRAPER_PROXY_URL: optionalString,
   LLM_MODEL_SUMMARY: z.string().default("gemini-3.5-flash-lite"),
   LLM_MODEL_CONCLUSION: z.string().default("gemini-3.8-flash"),
   LLM_MODEL_EMBEDDING: z.string().default("gemini-embedding-2"),
