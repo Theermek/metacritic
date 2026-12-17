@@ -16,9 +16,12 @@ jobs:
     steps:
       - name: Start crawl run
         env:
-          APP_URL: ${{ vars.APP_URL }}
+          # Variable preferred; a secret of the same name works too (it's not sensitive, but easy to mix up).
+          APP_URL: ${{ vars.APP_URL || secrets.APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
+          [ -n "$APP_URL" ] || { echo "::error::APP_URL is empty: add repo variable APP_URL (Settings → Secrets and variables → Actions → Variables)"; exit 1; }
+          [ -n "$CRON_SECRET" ] || { echo "::error::CRON_SECRET is empty: add repo secret CRON_SECRET"; exit 1; }
           status=$(curl -sS -o response.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer ${CRON_SECRET}" "${APP_URL%/}/api/cron")
           cat response.json; echo
